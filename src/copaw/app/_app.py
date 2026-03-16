@@ -246,6 +246,10 @@ if os.path.isdir(_CONSOLE_STATIC_DIR):
 
     @app.get("/{full_path:path}")
     def _console_spa(full_path: str):
+        # Don't catch API routes - let them 404 properly
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not Found")
+        
         if _CONSOLE_INDEX and _CONSOLE_INDEX.exists():
             return FileResponse(_CONSOLE_INDEX)
 

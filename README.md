@@ -84,6 +84,15 @@ copaw app
 
 Then open **http://127.0.0.1:8088/** in your browser for the Console (chat with CoPaw, configure the agent). To talk in DingTalk, Feishu, QQ, etc., add a channel in the [docs](https://copaw.agentscope.io/docs/channels).
 
+Network binding:
+
+```bash
+copaw app --bind local   # bind to 127.0.0.1 only
+copaw app --bind lan     # bind to 0.0.0.0 for phones/tablets on your LAN
+```
+
+`copaw app` remembers the last host/port you used, so after switching once you can usually keep using `copaw app`.
+
 ![Console](https://img.alicdn.com/imgextra/i4/O1CN01iuGyNc1mNwsUU5NQI_!!6000000004943-2-tps-3822-2070.png)
 
 ### One-line install (beta, continuously improving)

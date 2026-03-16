@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
+import re
 from typing import Any, Dict, List, TYPE_CHECKING
 
 from agentscope.mcp import HttpStatefulClient, StdIOStatefulClient
@@ -17,6 +19,36 @@ if TYPE_CHECKING:
     from ...config.config import MCPClientConfig, MCPConfig
 
 logger = logging.getLogger(__name__)
+
+
+_ENV_VAR_PATTERN = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
+
+
+def _resolve_env_placeholders(value: str, base_env: dict[str, str]) -> str:
+    """Resolve ${VAR_NAME} placeholders from base_env in a string value."""
+
+    def _replace(match: re.Match[str]) -> str:
+        key = match.group(1)
+        return base_env.get(key, "")
+
+    return _ENV_VAR_PATTERN.sub(_replace, value)
+
+
+def _build_stdio_env(client_env: dict[str, str] | None) -> dict[str, str]:
+    """Build child process environment for stdio MCP clients.
+
+    Start from the current CoPaw process environment so values saved in the
+    Environments tab are inherited automatically. Per-client MCP env entries
+    then override inherited values when explicitly configured.
+    """
+    env = os.environ.copy()
+    if client_env:
+        resolved = {
+            key: _resolve_env_placeholders(value, env)
+            for key, value in client_env.items()
+        }
+        env.update(resolved)
+    return env
 
 
 class MCPClientManager:
@@ -190,7 +222,7 @@ class MCPClientManager:
                 name=client_config.name,
                 command=client_config.command,
                 args=client_config.args,
-                env=client_config.env,
+                env=_build_stdio_env(client_config.env),
                 cwd=client_config.cwd or None,
             )
 

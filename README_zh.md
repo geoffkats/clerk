@@ -84,6 +84,15 @@ copaw app
 
 在浏览器打开 **http://127.0.0.1:8088/** 即可使用控制台（与 CoPaw 对话、配置 Agent）。若要在钉钉、飞书、QQ 等 app 内对话，请在 [文档](https://copaw.agentscope.io/docs/channels) 中接入频道。
 
+网络绑定：
+
+```bash
+copaw app --bind local   # 仅绑定到 127.0.0.1
+copaw app --bind lan     # 绑定到 0.0.0.0，局域网内手机/平板可访问
+```
+
+`copaw app` 会记住上一次使用的 host/port，所以切换一次后，后续通常直接运行 `copaw app` 即可。
+
 ![Console](https://img.alicdn.com/imgextra/i4/O1CN01Q0kWkE1WlHCNXeUlb_!!6000000002828-2-tps-3822-2070.png)
 
 ### 一键安装（beta，持续完善中）

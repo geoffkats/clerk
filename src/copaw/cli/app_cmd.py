@@ -12,19 +12,31 @@ from ..config.utils import write_last_api
 from ..utils.logging import setup_logger, SuppressPathAccessLogFilter
 
 
+_BIND_HOSTS = {
+    "local": "127.0.0.1",
+    "lan": "0.0.0.0",
+}
+
+
 @click.command("app")
+@click.pass_context
 @click.option(
     "--host",
-    default="127.0.0.1",
-    show_default=True,
+    default=None,
     help="Bind host",
 )
 @click.option(
     "--port",
-    default=8088,
+    default=None,
     type=int,
-    show_default=True,
     help="Bind port",
+)
+@click.option(
+    "--bind",
+    "bind_mode",
+    type=click.Choice(["local", "lan"], case_sensitive=False),
+    default=None,
+    help="Bind preset: local=127.0.0.1, lan=0.0.0.0",
 )
 @click.option("--reload", is_flag=True, help="Enable auto-reload (dev only)")
 @click.option(
@@ -52,14 +64,24 @@ from ..utils.logging import setup_logger, SuppressPathAccessLogFilter
     help="Path substrings to hide from uvicorn access log (repeatable).",
 )
 def app_cmd(
+    ctx: click.Context,
     host: str,
     port: int,
+    bind_mode: str | None,
     reload: bool,
     workers: int,
     log_level: str,
     hide_access_paths: tuple[str, ...],
 ) -> None:
     """Run CoPaw FastAPI app."""
+    saved_host = ctx.obj.get("host") if ctx.obj else None
+    saved_port = ctx.obj.get("port") if ctx.obj else None
+    if bind_mode:
+        host = _BIND_HOSTS[bind_mode.lower()]
+    else:
+        host = host or saved_host or _BIND_HOSTS["local"]
+    port = port or saved_port or 8088
+
     # Persist last used host/port for other terminals
     write_last_api(host, port)
     os.environ[LOG_LEVEL_ENV] = log_level

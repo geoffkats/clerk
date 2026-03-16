@@ -19,6 +19,7 @@ import {
   Settings,
   Plug,
 } from "lucide-react";
+import { MessageSquareMore } from "lucide-react";
 
 const { Sider } = Layout;
 
@@ -33,6 +34,7 @@ const keyToPath: Record<string, string> = {
   models: "/models",
   environments: "/environments",
   "agent-config": "/agent-config",
+  whatsapp: "/whatsapp",
 };
 
 interface SidebarProps {
@@ -89,6 +91,11 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
           key: "cron-jobs",
           label: t("nav.cronJobs"),
           icon: <CalendarClock size={16} />,
+        },
+        {
+          key: "whatsapp",
+          label: "WhatsApp Bridge",
+          icon: <MessageSquareMore size={16} />,
         },
       ],
     },
