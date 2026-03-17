@@ -34,7 +34,8 @@
     "agentConfig": "Configuration",
     "settings": "Settings",
     "models": "Models",
-    "environments": "Environments"
+    "environments": "Environments",
+    "usage": "Usage"
   },
   "workspace": {
     "title": "WorkSpace",

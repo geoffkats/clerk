@@ -13,11 +13,13 @@ from dotenv import load_dotenv
 from .query_error_dump import write_query_error_dump
 from .session import SafeJSONSession
 from .utils import build_env_context
+from ..usage_tracker import UsageTracker
 from ..channels.schema import DEFAULT_CHANNEL
 from ...agents.memory import MemoryManager
 from ...agents.react_agent import CoPawAgent
 from ...config import load_config
 from ...constant import WORKING_DIR
+from ...providers import load_providers_json
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +30,7 @@ class AgentRunner(Runner):
         self.framework_type = "agentscope"
         self._chat_manager = None  # Store chat_manager reference
         self._mcp_manager = None  # MCP client manager for hot-reload
+        self.usage_tracker = UsageTracker()
 
         self.memory_manager: MemoryManager | None = None
 
@@ -64,6 +67,20 @@ class AgentRunner(Runner):
             session_id = request.session_id
             user_id = request.user_id
             channel = getattr(request, "channel", DEFAULT_CHANNEL)
+            provider_id = "unknown"
+            model_name = "unknown"
+            max_tracked_output_chars = 20000
+            input_text = "\n".join(
+                m.get_text_content() or "" for m in (msgs or [])
+            )
+            output_parts: list[str] = []
+
+            try:
+                providers_data = load_providers_json()
+                provider_id = providers_data.active_llm.provider_id or "unknown"
+                model_name = providers_data.active_llm.model or "unknown"
+            except Exception:
+                pass
 
             logger.info(
                 "Handle agent query:\n%s",
@@ -141,6 +158,23 @@ class AgentRunner(Runner):
                 agents=[agent],
                 coroutine_task=agent(msgs),
             ):
+                if getattr(msg, "role", "") == "assistant":
+                    content = getattr(msg, "content", "")
+                    if isinstance(content, str):
+                        output_parts.append(content)
+                    elif isinstance(content, list):
+                        for block in content:
+                            if not isinstance(block, dict):
+                                continue
+                            btype = block.get("type")
+                            if btype == "text":
+                                output_parts.append(str(block.get("text", "")))
+
+                    # Keep tracked output bounded so metrics represent
+                    # burn trends instead of massive one-off dumps.
+                    if sum(len(p) for p in output_parts) > max_tracked_output_chars:
+                        joined = "\n".join(output_parts)
+                        output_parts = [joined[:max_tracked_output_chars]]
                 yield msg, last
 
         except asyncio.CancelledError:
@@ -178,6 +212,19 @@ class AgentRunner(Runner):
 
             if self._chat_manager is not None and chat is not None:
                 await self._chat_manager.update_chat(chat)
+
+            try:
+                await self.usage_tracker.record_query(
+                    session_id=session_id,
+                    user_id=user_id,
+                    channel=channel,
+                    provider_id=provider_id,
+                    model=model_name,
+                    input_text=input_text,
+                    output_text="\n".join(output_parts),
+                )
+            except Exception:
+                logger.debug("Usage tracking skipped due to runtime error")
 
     async def init_handler(self, *args, **kwargs):
         """

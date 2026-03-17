@@ -18,6 +18,7 @@ import {
   Globe,
   Settings,
   Plug,
+  Gauge,
 } from "lucide-react";
 import { MessageSquareMore } from "lucide-react";
 
@@ -33,6 +34,7 @@ const keyToPath: Record<string, string> = {
   workspace: "/workspace",
   models: "/models",
   environments: "/environments",
+  usage: "/usage",
   "agent-config": "/agent-config",
   whatsapp: "/whatsapp",
 };
@@ -140,6 +142,11 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
           key: "environments",
           label: t("nav.environments"),
           icon: <Globe size={16} />,
+        },
+        {
+          key: "usage",
+          label: t("nav.usage"),
+          icon: <Gauge size={16} />,
         },
       ],
     },

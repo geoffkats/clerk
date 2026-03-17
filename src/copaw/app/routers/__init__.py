@@ -13,6 +13,7 @@ from .mcp import router as mcp_router
 from ..crons.api import router as cron_router
 from ..runner.api import router as runner_router
 from .console import router as console_router
+from .usage import router as usage_router
 from .droidclaw import router as droidclaw_router
 from .whatsapp_bridge import router as whatsapp_bridge_router
 
@@ -33,5 +34,6 @@ router.include_router(skills_router)
 router.include_router(workspace_router)
 router.include_router(envs_router)
 router.include_router(console_router)
+router.include_router(usage_router)
 
 __all__ = ["router"]

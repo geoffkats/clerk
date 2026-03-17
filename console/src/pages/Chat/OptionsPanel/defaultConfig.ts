@@ -14,16 +14,16 @@ const defaultConfig = {
     disclaimer: "Your AI employee for getting work done",
   },
   welcome: {
-    greeting: "Hello, how can I help you today?",
+    greeting: "Hi, I am Clerk. What are we getting done today?",
     description:
-      "I am a helpful assistant that can help you with your questions.",
+      "I can research, execute tasks, and keep your workflows moving.",
     avatar: `${import.meta.env.BASE_URL}copaw-symbol.svg`,
     prompts: [
       {
-        value: "让我们开启一段新的旅程吧！",
+        value: "Plan my priorities for today and suggest the best first step.",
       },
       {
-        value: "能告诉我你有哪些技能吗？",
+        value: "Show me what you can do and which tools you will use.",
       },
     ],
   },
