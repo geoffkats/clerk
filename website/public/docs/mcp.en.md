@@ -2,6 +2,8 @@
 
 **MCP (Model Context Protocol)** allows CoPaw to connect to external MCP servers and use their tools. You can add MCP clients through the Console to extend CoPaw's capabilities.
 
+> **Pre-built Workflows**: Check out [AutoResearch Workflow](/docs/auto-research-workflow.md) for a fully automated research → NotebookLM pipeline that uses Tavily search + Google Drive + NotebookLM together.
+
 ---
 
 ## Prerequisites
