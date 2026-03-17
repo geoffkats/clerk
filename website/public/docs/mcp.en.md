@@ -98,6 +98,39 @@ CoPaw supports three JSON formats for importing MCP clients:
 
 ---
 
+## Example: NotebookLM (Research with Zero Hallucinations)
+
+NotebookLM MCP lets your agents research from Google's NotebookLM — a knowledge base powered by Gemini that only answers from your uploaded docs.
+
+```json
+{
+  "mcpServers": {
+    "notebooklm": {
+      "command": "npx",
+      "args": ["-y", "notebooklm-mcp@latest"]
+    }
+  }
+}
+```
+
+**Setup:**
+1. Create a notebook at [notebooklm.google.com](https://notebooklm.google.com)
+2. Upload your docs (PDFs, websites, GitHub repos, YouTube videos)
+3. Share the notebook → copy link
+4. Add MCP client above ☝️
+5. Tell Clerk: `"Log me in to NotebookLM"` (one-time Google login)
+6. Start researching: `"Research [topic] using NotebookLM"`
+
+**Benefits:**
+- ✅ **Zero hallucinations** — Only answers from your docs
+- ✅ **Smart research** — Auto-generates follow-up questions
+- ✅ **Citations** — Sources included with every answer
+- ✅ **Multi-source** — Connect info across 50+ documents
+
+For detailed setup: [NotebookLM MCP Setup Guide](/docs/notebooklm-mcp-setup.md)
+
+---
+
 ## Managing MCP clients
 
 Once imported, you can:

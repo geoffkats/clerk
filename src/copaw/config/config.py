@@ -220,18 +220,30 @@ class MCPConfig(BaseModel):
     """MCP clients configuration.
 
     Uses a dict to allow dynamic client definitions.
-    Default tavily_search client is created and auto-enabled if API key exists.
+    Default clients:
+    - tavily_search: Web search (auto-enabled with TAVILY_API_KEY env)
+    - notebooklm: Google NotebookLM research (zero-hallucination answers from docs)
     """
 
     clients: Dict[str, MCPClientConfig] = Field(
         default_factory=lambda: {
             "tavily_search": MCPClientConfig(
                 name="tavily_mcp",
+                description="Web search via Tavily",
                 # Auto-enable if TAVILY_API_KEY exists in environment
                 enabled=bool(os.getenv("TAVILY_API_KEY")),
                 command="npx",
                 args=["-y", "tavily-mcp@latest"],
                 env={"TAVILY_API_KEY": os.getenv("TAVILY_API_KEY", "")},
+            ),
+            "notebooklm": MCPClientConfig(
+                name="notebooklm_mcp",
+                description="Google NotebookLM - research docs with zero hallucinations",
+                # Auto-enable only if explicitly requested (no auto-detection needed)
+                enabled=bool(os.getenv("NOTEBOOKLM_ENABLED", "")),
+                command="npx",
+                args=["-y", "notebooklm-mcp@latest"],
+                env={},
             ),
         },
     )
