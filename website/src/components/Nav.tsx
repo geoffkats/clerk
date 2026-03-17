@@ -42,7 +42,7 @@ export function Nav({
   lang,
   onLangClick,
   docsPath,
-  repoUrl: _repoUrl,
+  repoUrl,
 }: NavProps) {
   const [open, setOpen] = useState(false);
   const linkClass =
@@ -118,11 +118,11 @@ export function Nav({
             <span>{t(lang, "nav.docs")}</span>
           </Link>
           <a
-            href="https://github.com/agentscope-ai/CoPaw"
+            href={repoUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={linkClass}
-            title="CoPaw on GitHub"
+            title={`${projectName} on GitHub`}
           >
             <Github size={18} strokeWidth={1.5} aria-hidden />
             <span>{t(lang, "nav.github")}</span>
@@ -198,12 +198,12 @@ export function Nav({
           <BookOpen size={18} /> {t(lang, "nav.docs")}
         </Link>
         <a
-          href="https://github.com/agentscope-ai/CoPaw"
+          href={repoUrl}
           target="_blank"
           rel="noopener noreferrer"
           className={linkClass}
           onClick={() => setOpen(false)}
-          title="CoPaw on GitHub"
+          title={`${projectName} on GitHub`}
         >
           <Github size={18} /> {t(lang, "nav.github")}
         </a>

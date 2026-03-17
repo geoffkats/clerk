@@ -1,6 +1,6 @@
 <div align="center">
 
-# CoPaw
+# Clerk V.5
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Repo-black.svg?logo=github)](https://github.com/agentscope-ai/CoPaw)
 [![PyPI](https://img.shields.io/pypi/v/copaw?color=3775A9&label=PyPI&logo=pypi)](https://pypi.org/project/copaw/)
@@ -18,18 +18,20 @@
 [[Documentation](https://copaw.agentscope.io/)] [[中文 README](README_zh.md)]
 
 <p align="center">
-  <img src="https://img.alicdn.com/imgextra/i1/O1CN01tvT5rg1JHQNRP8tXR_!!6000000001003-2-tps-1632-384.png" alt="CoPaw Logo" width="120">
+  <img src="https://img.alicdn.com/imgextra/i1/O1CN01tvT5rg1JHQNRP8tXR_!!6000000001003-2-tps-1632-384.png" alt="Clerk V.5 Logo" width="120">
 </p>
 
-<p align="center"><b>Works for you, grows with you.</b></p>
+<p align="center"><b>Your AI employee for getting work done.</b></p>
 
 </div>
 
-Your Personal AI Assistant; easy to install, deploy on your own machine or on the cloud; supports multiple chat apps with easily extensible capabilities.
+Clerk V.5 is your AI employee: easy to install, deploy on your own machine or in the cloud, and extend across chat, browser, memory, scheduling, and automation workflows.
+
+Branding note: in this fork the product name is Clerk V.5. Current CLI commands, Python package names, Docker image names, and source paths still use `copaw` for compatibility.
 
 > **Core capabilities:**
 >
-> **Every channel** — DingTalk, Feishu, QQ, Discord, iMessage, and more. One assistant, connect as you need.
+> **Every channel** — DingTalk, Feishu, QQ, Discord, iMessage, and more. One digital employee, connect as you need.
 >
 > **Under your control** — Memory and personalization under your control. Deploy locally or in the cloud; scheduled reminders to any channel.
 >
@@ -55,7 +57,7 @@ Your Personal AI Assistant; easy to install, deploy on your own machine or on th
 
 > **Recommended reading:**
 >
-> - **I want to run CoPaw in 3 commands**: [Quick Start](#quick-start) → open Console in browser.
+- **I want to run Clerk V.5 in 3 commands**: [Quick Start](#quick-start) → open Console in browser.
 > - **I want to chat in DingTalk / Feishu / QQ**: [Quick Start](#quick-start) → [Channels](https://copaw.agentscope.io/docs/channels).
 > - **I don’t want to install Python**: [One-line install](#one-line-install-beta-continuously-improving) handles Python automatically, or use [ModelScope one-click](https://modelscope.cn/studios/fork?target=AgentScope/CoPaw) for cloud.
 
@@ -64,7 +66,7 @@ Your Personal AI Assistant; easy to install, deploy on your own machine or on th
 - [Local Models](#local-models)
 - [Documentation](#documentation)
 - [Install from source](#install-from-source)
-- [Why CoPaw?](#why-copaw)
+- [Why Clerk V.5?](#why-clerk-v5)
 - [Built by](#built-by)
 - [License](#license)
 
@@ -82,7 +84,7 @@ copaw init --defaults
 copaw app
 ```
 
-Then open **http://127.0.0.1:8088/** in your browser for the Console (chat with CoPaw, configure the agent). To talk in DingTalk, Feishu, QQ, etc., add a channel in the [docs](https://copaw.agentscope.io/docs/channels).
+Then open **http://127.0.0.1:8088/** in your browser for the Console (chat with Clerk V.5, configure the agent). To talk in DingTalk, Feishu, QQ, etc., add a channel in the [docs](https://copaw.agentscope.io/docs/channels).
 
 Network binding:
 
@@ -196,17 +198,17 @@ The image is built from scratch. To build the image yourself, please refer to th
 
 ### Using ModelScope
 
-**No local install?** [ModelScope Studio](https://modelscope.cn/studios/fork?target=AgentScope/CoPaw) one-click cloud setup. Set your Studio to **non-public** so others cannot control your CoPaw.
+**No local install?** [ModelScope Studio](https://modelscope.cn/studios/fork?target=AgentScope/CoPaw) one-click cloud setup. Set your Studio to **non-public** so others cannot control your Clerk V.5 workspace.
 
 ### Deploy on Alibaba Cloud ECS
 
-To run CoPaw on Alibaba Cloud (ECS), use the one-click deployment: open the [CoPaw on Alibaba Cloud (ECS) deployment link](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-1ed84201799f40879884) and follow the prompts. For step-by-step instructions, see [Alibaba Cloud Developer: Deploy your AI assistant in 3 minutes](https://developer.aliyun.com/article/1713682).
+To run Clerk V.5 on Alibaba Cloud (ECS), use the one-click deployment: open the [CoPaw on Alibaba Cloud (ECS) deployment link](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-1ed84201799f40879884) and follow the prompts. For step-by-step instructions, see [Alibaba Cloud Developer: Deploy your AI assistant in 3 minutes](https://developer.aliyun.com/article/1713682).
 
 ---
 
 ## API Key
 
-If you use a **cloud LLM** (e.g. DashScope, ModelScope), you must set an API key before chatting. CoPaw will not work until a valid key is configured.
+If you use a **cloud LLM** (e.g. DashScope, ModelScope), you must set an API key before chatting. Clerk V.5 will not work until a valid key is configured.
 
 **Where to set it:**
 
@@ -244,7 +246,7 @@ You can also download and manage local models from the Console UI.
 
 | Topic                                                         | Description                                       |
 | ------------------------------------------------------------- | ------------------------------------------------- |
-| [Introduction](https://copaw.agentscope.io/docs/intro)        | What CoPaw is and how you use it                  |
+| [Introduction](https://copaw.agentscope.io/docs/intro)        | What Clerk V.5 is and how you use it              |
 | [Quick start](https://copaw.agentscope.io/docs/quickstart)    | Install and run (local or ModelScope Studio)      |
 | [Console](https://copaw.agentscope.io/docs/console)           | Web UI for chat and agent config                  |
 | [Channels](https://copaw.agentscope.io/docs/channels)         | DingTalk, Feishu, QQ, Discord, iMessage, and more |
@@ -273,9 +275,9 @@ pip install -e .
 
 ---
 
-## Why CoPaw?
+## Why Clerk V.5?
 
-CoPaw represents both a **Co Personal Agent Workstation** and a "co-paw"—a partner always by your side. More than just a cold tool, CoPaw is a warm "little paw" always ready to lend a hand (or a paw!). It is the ultimate teammate for your digital life.
+Clerk V.5 is positioned as an AI employee: execution-focused, dependable, and built to move work across tools without constant supervision. The name emphasizes an operator that handles the busywork, keeps context, and follows through across browser tasks, MCP tools, documents, schedules, and communication.
 
 ---
 
@@ -295,4 +297,4 @@ CoPaw represents both a **Co Personal Agent Workstation** and a "co-paw"—a par
 
 ## License
 
-CoPaw is released under the [Apache License 2.0](LICENSE).
+Clerk V.5 is released under the [Apache License 2.0](LICENSE).

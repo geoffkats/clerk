@@ -1,8 +1,10 @@
-# Contributing to CoPaw
+# Contributing to Clerk V.5
 
 ## Welcome! 🐾
 
-Thank you for your interest in contributing to CoPaw! CoPaw is an open-source **personal AI assistant** that runs in your own environment—on your machine or in the cloud. It connects to DingTalk, Feishu, QQ, Discord, iMessage, and other chat apps, supports scheduled tasks and heartbeat, and extends its capabilities through **Skills**. We warmly welcome contributions that help make CoPaw more useful for everyone: whether you add a new channel, a new model provider, a Skill, improve docs, or fix bugs.
+Thank you for your interest in contributing to Clerk V.5! Clerk V.5 is an open-source **AI employee** that runs in your own environment, on your machine or in the cloud. It connects to DingTalk, Feishu, QQ, Discord, iMessage, and other chat apps, supports scheduled tasks and heartbeat, and extends its capabilities through **Skills**. We warmly welcome contributions that help make Clerk V.5 more useful for everyone: whether you add a new channel, a new model provider, a Skill, improve docs, or fix bugs.
+
+Compatibility note: the current runtime, CLI commands, package names, and many source paths still use `copaw`.
 
 **Quick links:** [GitHub](https://github.com/agentscope-ai/CoPaw) · [Docs](https://copaw.agentscope.io/) · [License: Apache 2.0](LICENSE)
 

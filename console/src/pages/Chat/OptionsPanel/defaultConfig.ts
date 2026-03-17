@@ -5,13 +5,13 @@ const defaultConfig = {
     prefix: "copaw",
     leftHeader: {
       logo: "",
-      title: "Work with CoPaw",
+      title: "Work with Clerk V.5",
     },
   },
   sender: {
     attachments: false,
     maxLength: 10000,
-    disclaimer: "Works for you, grows with you",
+    disclaimer: "Your AI employee for getting work done",
   },
   welcome: {
     greeting: "Hello, how can I help you today?",

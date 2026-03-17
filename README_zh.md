@@ -1,6 +1,6 @@
 <div align="center">
 
-# CoPaw
+# Clerk V.5
 
 [![GitHub 仓库](https://img.shields.io/badge/GitHub-仓库-black.svg?logo=github)](https://github.com/agentscope-ai/CoPaw)
 [![PyPI](https://img.shields.io/pypi/v/copaw?color=3775A9&label=PyPI&logo=pypi)](https://pypi.org/project/copaw/)
@@ -18,25 +18,27 @@
 [[文档](https://copaw.agentscope.io/)] [[English](README.md)]
 
 <p align="center">
-  <img src="https://img.alicdn.com/imgextra/i1/O1CN01tvT5rg1JHQNRP8tXR_!!6000000001003-2-tps-1632-384.png" alt="CoPaw Logo" width="120">
+  <img src="https://img.alicdn.com/imgextra/i1/O1CN01tvT5rg1JHQNRP8tXR_!!6000000001003-2-tps-1632-384.png" alt="Clerk V.5 Logo" width="120">
 </p>
 
-<p align="center"><b>懂你所需，伴你左右。</b></p>
+<p align="center"><b>你的 AI 员工，把工作推进到底。</b></p>
 
 </div>
 
-你的AI个人助理；安装极简、本地与云上均可部署；支持多端接入、能力轻松扩展。
+Clerk V.5 是你的 AI 员工：安装简单，可本地或云端部署，并可扩展到聊天、浏览器、记忆、日程和自动化工作流。
+
+品牌说明：此分支的产品名为 Clerk V.5；当前 CLI 命令、Python 包名、Docker 镜像名和源码路径仍保留 `copaw`，以兼容现有运行方式。
 
 > **核心能力：**
 >
-> **全域触达** — 钉钉、飞书、QQ、Discord、iMessage 等频道，一个 CoPaw 按需连接。
+> **全域触达** — 钉钉、飞书、QQ、Discord、iMessage 等频道，一个数字员工按需连接。
 >
 > **由你掌控** — 记忆与个性化由你掌控，本地或云端均可；定时与协作发往指定频道。
 >
-> **Skills 扩展** — 内置定时任务，自定义技能目录，CoPaw 自动加载，无绑定。
+> **Skills 扩展** — 内置定时任务，自定义技能目录，Clerk V.5 自动加载，无绑定。
 >
 > <details>
-> <summary><b>你可以用 CoPaw 做什么</b></summary>
+> <summary><b>你可以用 Clerk V.5 做什么</b></summary>
 >
 > <br>
 >
@@ -64,7 +66,7 @@
 - [本地模型](#本地模型)
 - [文档](#文档)
 - [从源码安装](#从源码安装)
-- [为什么叫 CoPaw？](#为什么叫-copaw)
+- [为什么叫 Clerk V.5？](#为什么叫-clerk-v5)
 - [由谁构建](#由谁构建)
 - [许可证](#许可证)
 
@@ -82,7 +84,7 @@ copaw init --defaults
 copaw app
 ```
 
-在浏览器打开 **http://127.0.0.1:8088/** 即可使用控制台（与 CoPaw 对话、配置 Agent）。若要在钉钉、飞书、QQ 等 app 内对话，请在 [文档](https://copaw.agentscope.io/docs/channels) 中接入频道。
+在浏览器打开 **http://127.0.0.1:8088/** 即可使用控制台（与 Clerk V.5 对话、配置 Agent）。若要在钉钉、飞书、QQ 等 app 内对话，请在 [文档](https://copaw.agentscope.io/docs/channels) 中接入频道。
 
 网络绑定：
 
@@ -196,17 +198,17 @@ docker run -p 8088:8088 -v copaw-data:/app/working agentscope/copaw:latest
 
 ### 使用魔搭创空间
 
-**不想本地安装？** 使用 [魔搭创空间](https://modelscope.cn/studios/fork?target=AgentScope/CoPaw) 一键云端配置。请将创空间设为 **非公开**，否则他人可能操纵你的 CoPaw。
+**不想本地安装？** 使用 [魔搭创空间](https://modelscope.cn/studios/fork?target=AgentScope/CoPaw) 一键云端配置。请将创空间设为 **非公开**，否则他人可能操纵你的 Clerk V.5 工作空间。
 
 ### 部署到阿里云 ECS
 
-若希望将 CoPaw 部署在阿里云上，可使用阿里云 ECS 一键部署：打开 [CoPaw 阿里云 ECS 部署链接](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-1ed84201799f40879884) 按页面提示操作即可。详细步骤见 [阿里云开发者社区：CoPaw 3 分钟部署你的 AI 助理](https://developer.aliyun.com/article/1713682)。
+若希望将 Clerk V.5 部署在阿里云上，可使用阿里云 ECS 一键部署：打开 [CoPaw 阿里云 ECS 部署链接](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-1ed84201799f40879884) 按页面提示操作即可。详细步骤见 [阿里云开发者社区：CoPaw 3 分钟部署你的 AI 助理](https://developer.aliyun.com/article/1713682)。
 
 ---
 
 ## API Key
 
-若使用**云端大模型**（如 DashScope、ModelScope），在开始对话前必须配置 API Key。未配置有效 Key 前，CoPaw 无法正常工作。
+若使用**云端大模型**（如 DashScope、ModelScope），在开始对话前必须配置 API Key。未配置有效 Key 前，Clerk V.5 无法正常工作。
 
 **配置方式：**
 
@@ -246,7 +248,7 @@ copaw app # 启动服务
 
 | 主题                                                      | 说明                                 |
 | --------------------------------------------------------- | ------------------------------------ |
-| [项目介绍](https://copaw.agentscope.io/docs/intro)        | CoPaw 是什么、怎么用                 |
+| [项目介绍](https://copaw.agentscope.io/docs/intro)        | Clerk V.5 是什么、怎么用             |
 | [快速开始](https://copaw.agentscope.io/docs/quickstart)   | 安装与运行（本地或魔搭创空间）       |
 | [控制台](https://copaw.agentscope.io/docs/console)        | Web 界面：对话与 Agent 配置          |
 | [频道配置](https://copaw.agentscope.io/docs/channels)     | 钉钉、飞书、QQ、Discord、iMessage 等 |
@@ -275,9 +277,9 @@ pip install -e .
 
 ---
 
-## 为什么叫 CoPaw？
+## 为什么叫 Clerk V.5？
 
-CoPaw 既是「你的搭档小爪子」（co-paw），也寓意 **Co Personal Agent Workstation**（协同个人智能体工作台）。我们希望它不是冰冷的工具，而是一只随时准备帮忙的温暖「小爪子」，是你数字生活中最默契的伙伴。
+Clerk V.5 的定位是 AI 员工：强调执行力、可靠性，以及在较少人工干预下持续把事情做完。这个名字更贴近产品实际能力，即在浏览器任务、MCP 工具、文档、日程与沟通之间衔接工作并完成交付。
 
 ---
 
@@ -297,4 +299,4 @@ CoPaw 既是「你的搭档小爪子」（co-paw），也寓意 **Co Personal Ag
 
 ## 许可证
 
-CoPaw 采用 [Apache License 2.0](LICENSE) 开源协议。
+Clerk V.5 采用 [Apache License 2.0](LICENSE) 开源协议。

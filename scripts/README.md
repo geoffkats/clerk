@@ -1,6 +1,8 @@
-# Scripts
+# Scripts for Clerk V.5
 
 Run from **repo root**.
+
+Technical note: build artifacts and image tags still use `copaw` until the runtime/package rename is done.
 
 ## Build wheel (with latest console)
 

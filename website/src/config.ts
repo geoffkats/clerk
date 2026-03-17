@@ -14,9 +14,9 @@ export interface SiteConfig {
 }
 
 const defaultConfig: SiteConfig = {
-  projectName: "CoPaw",
-  projectTaglineEn: "Works for you, grows with you",
-  projectTaglineZh: "懂你所需，伴你左右",
+  projectName: "Clerk V.5",
+  projectTaglineEn: "Your AI employee for getting work done",
+  projectTaglineZh: "你的 AI 员工，把工作推进到底",
   repoUrl: "https://github.com/agentscope-ai/CoPaw",
   docsPath: "/docs/",
   showTestimonials: true,

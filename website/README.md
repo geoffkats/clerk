@@ -1,6 +1,6 @@
-# CoPaw Website
+# Clerk V.5 Website
 
-Static site (Vite + React) for the CoPaw product. Built output is served with a minimal Node server that supports SPA fallback (e.g. direct access to `/docs/channels`).
+Static site (Vite + React) for the Clerk V.5 product. Built output is served with a minimal Node server that supports SPA fallback (e.g. direct access to `/docs/channels`).
 
 ## Prerequisites
 
