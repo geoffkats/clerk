@@ -223,6 +223,7 @@ class MCPConfig(BaseModel):
     Default clients:
     - tavily_search: Web search (auto-enabled with TAVILY_API_KEY env)
     - notebooklm: Google NotebookLM research (zero-hallucination answers from docs)
+    - africa_payments: Multi-provider African payment integration (M-Pesa, Paystack, MTN MoMo, etc.)
     """
 
     clients: Dict[str, MCPClientConfig] = Field(
@@ -244,6 +245,30 @@ class MCPConfig(BaseModel):
                 command="npx",
                 args=["-y", "notebooklm-mcp@latest"],
                 env={},
+            ),
+            "africa_payments": MCPClientConfig(
+                name="africa_payments_mcp",
+                description="African Payment Providers - M-Pesa, Paystack, MTN MoMo (Uganda)",
+                # Auto-enable if any payment provider API keys exist
+                enabled=bool(
+                    os.getenv("MPESA_CONSUMER_KEY")
+                    or os.getenv("PAYSTACK_SECRET_KEY")
+                    or os.getenv("MTN_MOMO_API_KEY")
+                    or os.getenv("AFRICA_PAYMENTS_ENABLED", "")
+                ),
+                command="npx",
+                args=["-y", "@kenyaclaw/africa-payments-mcp@latest"],
+                env={
+                    # M-Pesa credentials (supports Uganda)
+                    "MPESA_CONSUMER_KEY": os.getenv("MPESA_CONSUMER_KEY", ""),
+                    "MPESA_CONSUMER_SECRET": os.getenv("MPESA_CONSUMER_SECRET", ""),
+                    "MPESA_PASSKEY": os.getenv("MPESA_PASSKEY", ""),
+                    # Paystack credentials (supports Uganda)
+                    "PAYSTACK_SECRET_KEY": os.getenv("PAYSTACK_SECRET_KEY", ""),
+                    # MTN MoMo credentials (Uganda provider)
+                    "MTN_MOMO_API_KEY": os.getenv("MTN_MOMO_API_KEY", ""),
+                    "MTN_MOMO_ENV": os.getenv("MTN_MOMO_ENV", "sandbox"),
+                },
             ),
         },
     )

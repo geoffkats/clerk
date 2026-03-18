@@ -20,6 +20,9 @@ def _base_url(ctx: click.Context, base_url: Optional[str]) -> str:
     if base_url:
         return base_url.rstrip("/")
     host = (ctx.obj or {}).get("host", "127.0.0.1")
+    # 0.0.0.0 is a bind address, not a routable client target on Windows.
+    if host in {"0.0.0.0", "::"}:
+        host = "127.0.0.1"
     port = (ctx.obj or {}).get("port", 8088)
     return f"http://{host}:{port}"
 

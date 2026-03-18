@@ -1,0 +1,406 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - link "Code Academy" [ref=e3] [cursor=pointer]:
+      - /url: https://codeacademyug.org/admin
+      - generic [ref=e4]: Code Academy
+    - navigation [ref=e5]:
+      - link "Admin Hub" [ref=e6] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin
+        - img [ref=e8]
+        - generic [ref=e10]: Admin Hub
+      - heading "Operations" [level=3] [ref=e12]
+      - link "Camp Management" [ref=e13] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/camps
+        - img [ref=e15]
+        - generic [ref=e17]: Camp Management
+      - link "Program Pipeline" [ref=e18] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/programs
+        - img [ref=e20]
+        - generic [ref=e22]: Program Pipeline
+      - link "Events Registry" [ref=e23] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/events
+        - img [ref=e25]
+        - generic [ref=e27]: Events Registry
+      - link "Enrollment Ledger" [ref=e28] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/registrations
+        - img [ref=e30]
+        - generic [ref=e32]: Enrollment Ledger
+      - heading "Media" [level=3] [ref=e34]
+      - link "Editorial Suite" [ref=e35] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/posts
+        - img [ref=e37]
+        - generic [ref=e39]: Editorial Suite
+      - link "Campaign Console" [ref=e40] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/promotions
+        - img [ref=e42]
+        - generic [ref=e44]: Campaign Console
+      - link "Impact Highlights" [ref=e45] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/spotlight
+        - img [ref=e47]
+        - generic [ref=e49]: Impact Highlights
+      - heading "Intelligence" [level=3] [ref=e51]
+      - link "Communication" [ref=e52] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/messages
+        - img [ref=e54]
+        - generic [ref=e56]: Communication
+      - link "Camp Feedback" [ref=e57] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/camp-feedback
+        - img [ref=e59]
+        - generic [ref=e61]: Camp Feedback
+      - link "Subscriber List" [ref=e62] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/subscribers
+        - img [ref=e64]
+        - generic [ref=e66]: Subscriber List
+      - link "Signal Broadcast" [ref=e67] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/subscribers/broadcast
+        - img [ref=e69]
+        - generic [ref=e71]: Signal Broadcast
+      - link "Email Templates" [ref=e72] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/email-templates
+        - img [ref=e74]
+        - generic [ref=e76]: Email Templates
+      - link "Moderation" [ref=e77] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/comments
+        - img [ref=e79]
+        - generic [ref=e81]: Moderation
+      - heading "Configuration" [level=3] [ref=e83]
+      - link "Organization Settings" [ref=e84] [cursor=pointer]:
+        - /url: https://codeacademyug.org/admin/settings
+        - img [ref=e86]
+        - generic [ref=e89]: Organization Settings
+    - navigation [ref=e90]:
+      - link "External Site" [ref=e91] [cursor=pointer]:
+        - /url: https://codeacademyug.org
+        - img [ref=e93]
+        - generic [ref=e95]: External Site
+    - button "A Admin User" [ref=e97] [cursor=pointer]:
+      - generic [ref=e100]: A
+      - generic [ref=e101]: Admin User
+      - img [ref=e103]
+  - generic [ref=e108]:
+    - generic [ref=e109]:
+      - generic [ref=e110]:
+        - heading "Enrollment Ledger" [level=1] [ref=e111]
+        - paragraph [ref=e112]: Official registry of student admissions and program placements.
+      - generic [ref=e113]:
+        - button " Today Only" [ref=e114]:
+          - generic [ref=e115]: 
+          - text: Today Only
+        - generic [ref=e116]:
+          - button "All" [ref=e117]
+          - button "General" [ref=e118]
+          - button "S.6" [ref=e119]
+        - generic [ref=e120]:
+          - textbox "Filter by parent/student..." [ref=e121]
+          - generic [ref=e122]: 
+        - button "" [ref=e123]:
+          - generic [ref=e124]: 
+    - generic [ref=e125]:
+      - table [ref=e127]:
+        - rowgroup [ref=e128]:
+          - row "Student Information Legal Guardian Placement Timestamp Ops" [ref=e129]:
+            - columnheader "Student Information" [ref=e130]
+            - columnheader "Legal Guardian" [ref=e131]
+            - columnheader "Placement" [ref=e132]
+            - columnheader "Timestamp" [ref=e133]
+            - columnheader "Ops" [ref=e134]
+        - rowgroup [ref=e135]:
+          - row "Azah Zain Mukisa 6y Male Hawa Namubiru *+256776174365 S Scratch Programming (Beginner) Physical • 2026/03/10 11:19  " [ref=e405]:
+            - cell "Azah Zain Mukisa 6y Male" [ref=e406]:
+              - generic [ref=e138]: Azah Zain Mukisa
+              - generic [ref=e407]:
+                - generic [ref=e408]: 6y
+                - generic [ref=e409]: Male
+            - cell "Hawa Namubiru *+256776174365" [ref=e410]:
+              - generic [ref=e411]: Hawa Namubiru
+              - generic [ref=e412]: "*+256776174365"
+            - cell "S Scratch Programming (Beginner) Physical •" [ref=e413]:
+              - generic [ref=e414]:
+                - generic [ref=e415]: S
+                - generic [ref=e416]:
+                  - generic [ref=e418]: Scratch Programming (Beginner)
+                  - generic [ref=e419]: Physical •
+            - cell "2026/03/10 11:19" [ref=e420]
+            - cell " " [ref=e421]:
+              - button "" [active] [ref=e422]:
+                - generic [ref=e423]: 
+              - button "" [ref=e424]:
+                - generic [ref=e425]: 
+          - row "LIANAH NABATANZI 5y Female ATUKWASE PATIENCE +256751480029 C Computer Essentials Physical • 2026/03/09 07:46  " [ref=e426]:
+            - cell "LIANAH NABATANZI 5y Female" [ref=e427]:
+              - generic [ref=e428]: LIANAH NABATANZI
+              - generic [ref=e429]:
+                - generic [ref=e430]: 5y
+                - generic [ref=e431]: Female
+            - cell "ATUKWASE PATIENCE +256751480029" [ref=e432]:
+              - generic [ref=e433]: ATUKWASE PATIENCE
+              - generic [ref=e434]: "+256751480029"
+            - cell "C Computer Essentials Physical •" [ref=e435]:
+              - generic [ref=e436]:
+                - generic [ref=e437]: C
+                - generic [ref=e438]:
+                  - generic [ref=e440]: Computer Essentials
+                  - generic [ref=e441]: Physical •
+            - cell "2026/03/09 07:46" [ref=e442]
+            - cell " " [ref=e443]:
+              - button "" [ref=e444]:
+                - generic [ref=e445]: 
+              - button "" [ref=e446]:
+                - generic [ref=e447]: 
+          - row "Hildah Lolem 20y Female Hildah 0742087331 P Python Programming (Beginner) Online • 2026/03/04 07:07  " [ref=e448]:
+            - cell "Hildah Lolem 20y Female" [ref=e449]:
+              - generic [ref=e450]: Hildah Lolem
+              - generic [ref=e451]:
+                - generic [ref=e452]: 20y
+                - generic [ref=e453]: Female
+            - cell "Hildah 0742087331" [ref=e454]:
+              - generic [ref=e455]: Hildah
+              - generic [ref=e456]: "0742087331"
+            - cell "P Python Programming (Beginner) Online •" [ref=e457]:
+              - generic [ref=e458]:
+                - generic [ref=e459]: P
+                - generic [ref=e460]:
+                  - generic [ref=e462]: Python Programming (Beginner)
+                  - generic [ref=e463]: Online •
+            - cell "2026/03/04 07:07" [ref=e464]
+            - cell " " [ref=e465]:
+              - button "" [ref=e466]:
+                - generic [ref=e467]: 
+              - button "" [ref=e468]:
+                - generic [ref=e469]: 
+          - row "Yahaya Jingo 20y Male Suda Tuhaise +256778281498 W Web Development Online • 2026/02/23 03:05  " [ref=e470]:
+            - cell "Yahaya Jingo 20y Male" [ref=e471]:
+              - generic [ref=e472]: Yahaya Jingo
+              - generic [ref=e473]:
+                - generic [ref=e474]: 20y
+                - generic [ref=e475]: Male
+            - cell "Suda Tuhaise +256778281498" [ref=e476]:
+              - generic [ref=e477]: Suda Tuhaise
+              - generic [ref=e478]: "+256778281498"
+            - cell "W Web Development Online •" [ref=e479]:
+              - generic [ref=e480]:
+                - generic [ref=e481]: W
+                - generic [ref=e482]:
+                  - generic [ref=e484]: Web Development
+                  - generic [ref=e485]: Online •
+            - cell "2026/02/23 03:05" [ref=e486]
+            - cell " " [ref=e487]:
+              - button "" [ref=e488]:
+                - generic [ref=e489]: 
+              - button "" [ref=e490]:
+                - generic [ref=e491]: 
+          - row "Esther Enid Nakakande 20y Female Nabukhonzo Pamela Kakande +256772303441 W Web Design 1 Online • 2026/02/22 19:20  " [ref=e492]:
+            - cell "Esther Enid Nakakande 20y Female" [ref=e493]:
+              - generic [ref=e494]: Esther Enid Nakakande
+              - generic [ref=e495]:
+                - generic [ref=e496]: 20y
+                - generic [ref=e497]: Female
+            - cell "Nabukhonzo Pamela Kakande +256772303441" [ref=e498]:
+              - generic [ref=e499]: Nabukhonzo Pamela Kakande
+              - generic [ref=e500]: "+256772303441"
+            - cell "W Web Design 1 Online •" [ref=e501]:
+              - generic [ref=e502]:
+                - generic [ref=e503]: W
+                - generic [ref=e504]:
+                  - generic [ref=e506]: Web Design 1
+                  - generic [ref=e507]: Online •
+            - cell "2026/02/22 19:20" [ref=e508]
+            - cell " " [ref=e509]:
+              - button "" [ref=e510]:
+                - generic [ref=e511]: 
+              - button "" [ref=e512]:
+                - generic [ref=e513]: 
+          - row "Kukundakwe Grace 18y Female Akampurira Gloria 0777348731 P Python Programming Online • 2026/02/22 18:55  " [ref=e514]:
+            - cell "Kukundakwe Grace 18y Female" [ref=e515]:
+              - generic [ref=e516]: Kukundakwe Grace
+              - generic [ref=e517]:
+                - generic [ref=e518]: 18y
+                - generic [ref=e519]: Female
+            - cell "Akampurira Gloria 0777348731" [ref=e520]:
+              - generic [ref=e521]: Akampurira Gloria
+              - generic [ref=e522]: "0777348731"
+            - cell "P Python Programming Online •" [ref=e523]:
+              - generic [ref=e524]:
+                - generic [ref=e525]: P
+                - generic [ref=e526]:
+                  - generic [ref=e528]: Python Programming
+                  - generic [ref=e529]: Online •
+            - cell "2026/02/22 18:55" [ref=e530]
+            - cell " " [ref=e531]:
+              - button "" [ref=e532]:
+                - generic [ref=e533]: 
+              - button "" [ref=e534]:
+                - generic [ref=e535]: 
+          - row "Esther Nakakande 20y Female Nabukhonzo Pamela Kakande +256772303441 P Python Programming (Intermediate) Online • 2026/02/22 17:37  " [ref=e536]:
+            - cell "Esther Nakakande 20y Female" [ref=e537]:
+              - generic [ref=e538]: Esther Nakakande
+              - generic [ref=e539]:
+                - generic [ref=e540]: 20y
+                - generic [ref=e541]: Female
+            - cell "Nabukhonzo Pamela Kakande +256772303441" [ref=e542]:
+              - generic [ref=e543]: Nabukhonzo Pamela Kakande
+              - generic [ref=e544]: "+256772303441"
+            - cell "P Python Programming (Intermediate) Online •" [ref=e545]:
+              - generic [ref=e546]:
+                - generic [ref=e547]: P
+                - generic [ref=e548]:
+                  - generic [ref=e550]: Python Programming (Intermediate)
+                  - generic [ref=e551]: Online •
+            - cell "2026/02/22 17:37" [ref=e552]
+            - cell " " [ref=e553]:
+              - button "" [ref=e554]:
+                - generic [ref=e555]: 
+              - button "" [ref=e556]:
+                - generic [ref=e557]: 
+          - row "Esther Nakakande 20y Female Nabukhonzo Pamela Kakande +256772303441 P Python Programming (Beginner) Online • 2026/02/22 17:30  " [ref=e558]:
+            - cell "Esther Nakakande 20y Female" [ref=e559]:
+              - generic [ref=e560]: Esther Nakakande
+              - generic [ref=e561]:
+                - generic [ref=e562]: 20y
+                - generic [ref=e563]: Female
+            - cell "Nabukhonzo Pamela Kakande +256772303441" [ref=e564]:
+              - generic [ref=e565]: Nabukhonzo Pamela Kakande
+              - generic [ref=e566]: "+256772303441"
+            - cell "P Python Programming (Beginner) Online •" [ref=e567]:
+              - generic [ref=e568]:
+                - generic [ref=e569]: P
+                - generic [ref=e570]:
+                  - generic [ref=e572]: Python Programming (Beginner)
+                  - generic [ref=e573]: Online •
+            - cell "2026/02/22 17:30" [ref=e574]
+            - cell " " [ref=e575]:
+              - button "" [ref=e576]:
+                - generic [ref=e577]: 
+              - button "" [ref=e578]:
+                - generic [ref=e579]: 
+          - row "Georgina Mirembe 19y Female Barbra birungi 0757420119 P Python Programming (Beginner) Online • 2026/02/22 17:23  " [ref=e580]:
+            - cell "Georgina Mirembe 19y Female" [ref=e581]:
+              - generic [ref=e582]: Georgina Mirembe
+              - generic [ref=e583]:
+                - generic [ref=e584]: 19y
+                - generic [ref=e585]: Female
+            - cell "Barbra birungi 0757420119" [ref=e586]:
+              - generic [ref=e587]: Barbra birungi
+              - generic [ref=e588]: "0757420119"
+            - cell "P Python Programming (Beginner) Online •" [ref=e589]:
+              - generic [ref=e590]:
+                - generic [ref=e591]: P
+                - generic [ref=e592]:
+                  - generic [ref=e594]: Python Programming (Beginner)
+                  - generic [ref=e595]: Online •
+            - cell "2026/02/22 17:23" [ref=e596]
+            - cell " " [ref=e597]:
+              - button "" [ref=e598]:
+                - generic [ref=e599]: 
+              - button "" [ref=e600]:
+                - generic [ref=e601]: 
+          - row "Angel Eva Namuli 20y Female Nammazi Angel +256769472124 S Scratch Programming (Beginner) Online • 2026/02/22 15:52  " [ref=e602]:
+            - cell "Angel Eva Namuli 20y Female" [ref=e603]:
+              - generic [ref=e604]: Angel Eva Namuli
+              - generic [ref=e605]:
+                - generic [ref=e606]: 20y
+                - generic [ref=e607]: Female
+            - cell "Nammazi Angel +256769472124" [ref=e608]:
+              - generic [ref=e609]: Nammazi Angel
+              - generic [ref=e610]: "+256769472124"
+            - cell "S Scratch Programming (Beginner) Online •" [ref=e611]:
+              - generic [ref=e612]:
+                - generic [ref=e613]: S
+                - generic [ref=e614]:
+                  - generic [ref=e616]: Scratch Programming (Beginner)
+                  - generic [ref=e617]: Online •
+            - cell "2026/02/22 15:52" [ref=e618]
+            - cell " " [ref=e619]:
+              - button "" [ref=e620]:
+                - generic [ref=e621]: 
+              - button "" [ref=e622]:
+                - generic [ref=e623]: 
+      - navigation "Pagination Navigation" [ref=e626]:
+        - generic [ref=e627]:
+          - paragraph [ref=e629]: Showing 1 to 10 of 195 results
+          - generic [ref=e631]:
+            - generic "&laquo; Previous" [ref=e633]:
+              - img [ref=e635]
+            - generic [ref=e639]: "1"
+            - button "Go to page 2" [ref=e641]: "2"
+            - button "Go to page 3" [ref=e643]: "3"
+            - button "Go to page 4" [ref=e645]: "4"
+            - button "Go to page 5" [ref=e647]: "5"
+            - button "Go to page 6" [ref=e649]: "6"
+            - button "Go to page 7" [ref=e651]: "7"
+            - button "Go to page 8" [ref=e653]: "8"
+            - button "Go to page 9" [ref=e655]: "9"
+            - button "Go to page 10" [ref=e657]: "10"
+            - generic [ref=e659]: ...
+            - button "Go to page 19" [ref=e661]: "19"
+            - button "Go to page 20" [ref=e663]: "20"
+            - button "Next &raquo;" [ref=e665]:
+              - img [ref=e666]
+    - generic [ref=e795]:
+      - generic [ref=e796]:
+        - generic [ref=e797]:
+          - heading "Student Profile" [level=2] [ref=e798]
+          - paragraph [ref=e799]: "ID: #000282"
+        - button "" [ref=e800]:
+          - generic [ref=e801]: 
+      - generic [ref=e802]:
+        - generic [ref=e803]:
+          - heading "Candidate Bio" [level=3] [ref=e804]
+          - generic [ref=e805]:
+            - generic [ref=e806]:
+              - text: First Name
+              - generic [ref=e807]: Azah Zain
+            - generic [ref=e808]:
+              - text: Surname
+              - generic [ref=e809]: Mukisa
+            - generic [ref=e810]:
+              - text: Date of Birth
+              - generic [ref=e811]: 09 Apr 2019
+            - generic [ref=e812]:
+              - text: Gender
+              - generic [ref=e813]: Male
+            - generic [ref=e814]: Nationality
+        - generic [ref=e815]:
+          - heading "Academic Background" [level=3] [ref=e816]
+          - generic [ref=e817]:
+            - generic [ref=e818]:
+              - text: Current Institution
+              - generic [ref=e819]: Aspen Junior School
+            - generic [ref=e820]:
+              - generic [ref=e821]:
+                - text: Grade Level
+                - generic [ref=e822]: P.2
+              - generic [ref=e823]:
+                - text: Residence
+                - generic [ref=e824]: Buziga
+        - generic [ref=e825]:
+          - heading "Guardian Profile" [level=3] [ref=e826]
+          - generic [ref=e827]:
+            - generic [ref=e828]:
+              - text: Full Name
+              - generic [ref=e829]: Hawa Namubiru
+            - generic [ref=e830]:
+              - generic [ref=e831]:
+                - text: Contact
+                - generic [ref=e832]: "*+256776174365"
+              - generic [ref=e833]:
+                - text: Email
+                - generic [ref=e834]: kizitohawa@yahoo.com
+            - generic [ref=e835]:
+              - text: Profession
+              - generic [ref=e836]: Social Worker
+            - generic [ref=e837]:
+              - text: Referral Source
+              - generic [ref=e838]: School
+        - generic [ref=e839]:
+          - heading "Program Selection" [level=3] [ref=e840]
+          - generic [ref=e841]:
+            - generic [ref=e842]:
+              - generic [ref=e843]: Scratch Programming (Beginner)
+              - generic [ref=e844]: General
+            - generic [ref=e846]: Physical
+      - generic [ref=e848]:
+        - button "Close" [ref=e849]
+        - button " Print Dossier" [ref=e850]:
+          - generic [ref=e851]: 
+          - text: Print Dossier

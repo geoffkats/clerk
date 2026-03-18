@@ -1,0 +1,23 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e5]:
+    - button "Google apps" [ref=e9] [cursor=pointer]:
+      - img [ref=e10]
+    - 'button "Google Account: Kato Geoffrey (katogeoffreyg@gmail.com)" [ref=e15] [cursor=pointer]':
+      - img [ref=e17]
+  - generic [ref=e20]:
+    - generic [ref=e22]:
+      - link "NotebookLM Homepage" [ref=e24] [cursor=pointer]:
+        - /url: /
+        - img "NotebookLM Logo" [ref=e26]
+      - generic "Settings" [ref=e29]:
+        - button "Settings" [ref=e31]:
+          - img [ref=e32]: settings
+          - generic [ref=e34]: Settings
+    - generic [ref=e37]:
+      - generic [ref=e38]: Loading your Notebooks...
+      - progressbar "Loading projects" [ref=e40]:
+        - img [ref=e42]
+        - generic [ref=e45]:
+          - img [ref=e47]
+          - img [ref=e50]
+          - img [ref=e53]

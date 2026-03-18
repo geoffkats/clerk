@@ -1,0 +1,327 @@
+- generic [ref=e1]:
+  - generic [ref=e5]:
+    - button "Google apps" [ref=e728] [cursor=pointer]:
+      - img [ref=e10]
+    - 'button "Google Account: Kato Geoffrey (katogeoffreyg@gmail.com)" [ref=e729] [cursor=pointer]':
+      - img [ref=e17]
+  - generic [ref=e20]:
+    - generic [ref=e24]:
+      - link "NotebookLM Homepage" [ref=e730] [cursor=pointer]:
+        - /url: /
+        - img "NotebookLM Logo" [ref=e731]
+      - textbox [ref=e33]: Comprehensive Guide to Full Stack Web Development Foundations
+      - generic [ref=e34]:
+        - button "Create notebook" [ref=e732]:
+          - img [ref=e36]: add
+          - generic [ref=e37]: Create notebook
+        - generic "Share notebook" [ref=e733]:
+          - button "Share notebook" [ref=e734]:
+            - img [ref=e46]: share
+            - generic [ref=e48]: Share
+        - generic "Settings" [ref=e735]:
+          - button "Settings" [ref=e736]:
+            - img [ref=e56]: settings
+            - generic [ref=e58]: Settings
+    - generic [ref=e61]:
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - navigation [ref=e64]:
+            - heading "Sources" [level=2] [ref=e737]:
+              - generic [ref=e66]: Sources
+          - button "Collapse source panel" [ref=e738] [cursor=pointer]:
+            - img [ref=e69]: dock_to_right
+        - generic [ref=e74]:
+          - generic [ref=e75]:
+            - button "Add source" [active] [ref=e739]:
+              - img [ref=e78]: add
+              - generic [ref=e79]: Add sources
+            - generic [ref=e85]:
+              - generic [ref=e86]:
+                - img [ref=e87]: search
+                - textbox "Discover sources based on the inputted query" [ref=e740]:
+                  - /placeholder: Search the web for new sources
+              - generic [ref=e93]:
+                - generic [ref=e94]:
+                  - button [ref=e97]:
+                    - generic [ref=e99]:
+                      - img [ref=e101]: language
+                      - img [ref=e102]: keyboard_arrow_down
+                  - button [ref=e107]:
+                    - generic [ref=e109]:
+                      - img [ref=e111]: search_spark
+                      - img [ref=e112]: keyboard_arrow_down
+                - generic [ref=e115]:
+                  - button "Submit" [disabled]:
+                    - img: arrow_forward
+            - generic [ref=e116]:
+              - generic [ref=e118]: Select all sources
+              - generic [ref=e122] [cursor=pointer]:
+                - checkbox "Select all sources" [checked] [ref=e741]
+                - generic:
+                  - img
+          - generic [ref=e126]:
+            - generic [ref=e127] [cursor=pointer]:
+              - button "10 Debugging Tips for Beginners Programmers | Blog | Maarten Hus" [ref=e742]
+              - button "More" [ref=e743]:
+                - img [ref=e134]
+              - generic:
+                - generic: 10 Debugging Tips for Beginners Programmers | Blog | Maarten Hus
+              - generic [ref=e140]:
+                - checkbox "10 Debugging Tips for Beginners Programmers | Blog | Maarten Hus" [checked] [ref=e744]
+                - generic:
+                  - img
+            - generic [ref=e143] [cursor=pointer]:
+              - button "3 PYTHON AUTOMATION PROJECTS FOR BEGINNERS (FULL TUTORIAL)" [ref=e745]
+              - button "More" [ref=e746]:
+                - img [ref=e150]: video_youtube
+              - generic:
+                - generic: 3 PYTHON AUTOMATION PROJECTS FOR BEGINNERS (FULL TUTORIAL)
+              - generic [ref=e156]:
+                - checkbox "3 PYTHON AUTOMATION PROJECTS FOR BEGINNERS (FULL TUTORIAL)" [checked] [ref=e747]
+                - generic:
+                  - img
+            - generic [ref=e159] [cursor=pointer]:
+              - button "4 Months Full Stack Developer Roadmap + Project Ideas | Sagar Chouksey" [ref=e748]
+              - button "More" [ref=e749]:
+                - img [ref=e166]: video_youtube
+              - generic:
+                - generic: 4 Months Full Stack Developer Roadmap + Project Ideas | Sagar Chouksey
+              - generic [ref=e172]:
+                - checkbox "4 Months Full Stack Developer Roadmap + Project Ideas | Sagar Chouksey" [checked] [ref=e750]
+                - generic:
+                  - img
+            - generic [ref=e175] [cursor=pointer]:
+              - button "A Complete Guide to CSS Flexbox" [ref=e751]
+              - button "More" [ref=e752]:
+                - img [ref=e182]
+              - generic:
+                - generic: A Complete Guide to CSS Flexbox
+              - generic [ref=e188]:
+                - checkbox "A Complete Guide to CSS Flexbox" [checked] [ref=e753]
+                - generic:
+                  - img
+            - generic [ref=e754] [cursor=pointer]:
+              - 'button "AI Agent Framework Comparison 2026: LangChain vs AutoGen vs CrewAI" [ref=e755]'
+              - button "More" [ref=e857]:
+                - img [ref=e859]
+              - generic:
+                - generic: "AI Agent Framework Comparison 2026: LangChain vs AutoGen vs CrewAI"
+              - generic [ref=e864]:
+                - 'checkbox "AI Agent Framework Comparison 2026: LangChain vs AutoGen vs CrewAI" [checked] [ref=e866]'
+                - generic:
+                  - img
+            - generic [ref=e191] [cursor=pointer]:
+              - button "Connect Frontend to Backend Using HTML, PHP & MySQ" [ref=e776]
+              - button "More" [ref=e777]:
+                - img [ref=e198]: video_youtube
+              - generic:
+                - generic: Connect Frontend to Backend Using HTML, PHP & MySQ
+              - generic [ref=e204]:
+                - checkbox "Connect Frontend to Backend Using HTML, PHP & MySQ" [checked] [ref=e778]
+                - generic:
+                  - img
+            - generic [ref=e207] [cursor=pointer]:
+              - 'button "HTML5 Semantic Elements: Beginner''s Guide to Web Structure & Accessibility" [ref=e779]'
+              - button "More" [ref=e780]:
+                - img [ref=e214]: video_youtube
+              - generic:
+                - generic: "HTML5 Semantic Elements: Beginner's Guide to Web Structure & Accessibility"
+              - generic [ref=e220]:
+                - 'checkbox "HTML5 Semantic Elements: Beginner''s Guide to Web Structure & Accessibility" [checked] [ref=e781]'
+                - generic:
+                  - img
+            - generic [ref=e223] [cursor=pointer]:
+              - button "JavaScript DOM Manipulation – Full Course for Beginners" [ref=e782]
+              - button "More" [ref=e783]:
+                - img [ref=e230]: video_youtube
+              - generic:
+                - generic: JavaScript DOM Manipulation – Full Course for Beginners
+              - generic [ref=e236]:
+                - checkbox "JavaScript DOM Manipulation – Full Course for Beginners" [checked] [ref=e784]
+                - generic:
+                  - img
+            - generic [ref=e785] [cursor=pointer]:
+              - button "LangChain vs CrewAI vs AutoGen vs Dify — 40+ AI Agent Frameworks Compared (2026)" [ref=e786]
+              - button "More" [ref=e790]:
+                - img [ref=e792]
+              - generic:
+                - generic: LangChain vs CrewAI vs AutoGen vs Dify — 40+ AI Agent Frameworks Compared (2026)
+              - generic [ref=e869]:
+                - checkbox "LangChain vs CrewAI vs AutoGen vs Dify — 40+ AI Agent Frameworks Compared (2026)" [checked] [ref=e871]
+                - generic:
+                  - img
+            - generic [ref=e239] [cursor=pointer]:
+              - button "Python Exercises, Practice, Solution - w3resource" [ref=e801]
+              - button "More" [ref=e802]:
+                - img [ref=e246]
+              - generic:
+                - generic: Python Exercises, Practice, Solution - w3resource
+              - generic [ref=e252]:
+                - checkbox "Python Exercises, Practice, Solution - w3resource" [checked] [ref=e803]
+                - generic:
+                  - img
+            - generic [ref=e255] [cursor=pointer]:
+              - button "WDF Course Syllabus" [ref=e804]
+              - button "More" [ref=e805]:
+                - img [ref=e262]
+              - generic:
+                - generic: WDF Course Syllabus
+              - generic [ref=e268]:
+                - checkbox "WDF Course Syllabus" [checked] [ref=e806]
+                - generic:
+                  - img
+            - generic [ref=e271] [cursor=pointer]:
+              - button "What is Full Stack Development? - Amazon AWS" [ref=e807]
+              - button "More" [ref=e808]:
+                - img [ref=e278]
+              - generic:
+                - generic: What is Full Stack Development? - Amazon AWS
+              - generic [ref=e284]:
+                - checkbox "What is Full Stack Development? - Amazon AWS" [checked] [ref=e809]
+                - generic:
+                  - img
+            - generic [ref=e810] [cursor=pointer]:
+              - button "https://www.turing.com/resources/ai-agent-frameworks" [ref=e811]
+              - button "More" [ref=e815]:
+                - img [ref=e817]
+              - generic:
+                - generic: https://www.turing.com/resources/ai-agent-frameworks
+              - generic [ref=e823]:
+                - checkbox "https://www.turing.com/resources/ai-agent-frameworks" [checked] [ref=e825]
+                - generic:
+                  - img
+      - generic [ref=e288]:
+        - generic [ref=e289]:
+          - heading "Chat" [level=2] [ref=e826]
+          - generic [ref=e292]:
+            - button "Configure notebook" [ref=e827] [cursor=pointer]:
+              - img [ref=e294]: tune
+            - button "Chat options" [ref=e828] [cursor=pointer]:
+              - img [ref=e298]: more_vert
+        - generic [ref=e301]:
+          - generic [ref=e303]:
+            - generic [ref=e304] [cursor=pointer]: 💻
+            - heading "Comprehensive Guide to Full Stack Web Development Foundations" [level=1] [ref=e829]
+            - generic [ref=e306]: 13 sources
+            - paragraph [ref=e495]:
+              - text: The provided text primarily features a comprehensive technical guide to
+              - strong [ref=e496]: CSS Flexbox
+              - text: ", a modern layout module designed to align and distribute space within web components. The documentation explains core concepts such as the"
+              - strong [ref=e497]: main and cross axes
+              - text: ", while detailing specific properties for both"
+              - strong [ref=e498]: parent containers
+              - text: and
+              - strong [ref=e499]: child items
+              - text: . Key attributes like
+              - strong [ref=e500]: flex-direction, justify-content, and flex-grow
+              - text: are explored to show how developers can create responsive designs that adapt to various screen sizes. Additionally, the text includes a
+              - strong [ref=e501]: browser support chart
+              - text: and historical context regarding vendor prefixing for older legacy systems. While the sources mention other programming topics like
+              - strong [ref=e502]: debugging tips
+              - text: and
+              - strong [ref=e503]: Python exercises
+              - text: ", the predominant focus is on mastering the flexibility of the Flexbox module."
+            - generic [ref=e504]:
+              - button [ref=e505]:
+                - img [ref=e506]: keep
+              - button "Copy summary" [ref=e830] [cursor=pointer]:
+                - img [ref=e510]: copy_all
+              - button "Good summary" [ref=e831] [cursor=pointer]:
+                - img [ref=e514]: thumb_up
+              - button "Bad summary" [ref=e832] [cursor=pointer]:
+                - img [ref=e518]: thumb_down
+            - generic [ref=e523]:
+              - button "What is the difference between flexbox and CSS grid?" [ref=e833] [cursor=pointer]:
+                - generic [ref=e525]: What is the difference between flexbox and CSS grid?
+              - button "How do I align items along different axes in flexbox?" [ref=e834] [cursor=pointer]:
+                - generic [ref=e527]: How do I align items along different axes in flexbox?
+              - button "Teach me debugging tips for absolute beginners in programming." [ref=e835] [cursor=pointer]:
+                - generic [ref=e529]: Teach me debugging tips for absolute beginners in programming.
+          - generic [ref=e361]:
+            - textbox "Query box" [ref=e836]:
+              - /placeholder: Start typing...
+            - generic [ref=e364]: 13 sources
+            - button "Submit" [disabled]:
+              - img: arrow_forward
+      - generic [ref=e366]:
+        - generic [ref=e367]:
+          - navigation [ref=e368]:
+            - heading "Studio" [level=2] [ref=e837]:
+              - generic [ref=e370]: Studio
+          - button "Collapse studio panel" [ref=e838] [cursor=pointer]:
+            - img [ref=e372]: dock_to_left
+        - generic [ref=e376]:
+          - generic [ref=e377]:
+            - button "Audio Overview" [ref=e839] [cursor=pointer]:
+              - generic [ref=e380]:
+                - generic [ref=e381]:
+                  - img [ref=e383]: audio_magic_eraser
+                  - generic [ref=e384]: Audio Overview
+                - button "Customize Audio Overview" [ref=e840]:
+                  - img [ref=e387]: edit
+            - button "Slide Deck" [ref=e841] [cursor=pointer]:
+              - generic [ref=e392]:
+                - generic [ref=e393]:
+                  - generic [ref=e394]:
+                    - img [ref=e395]: tablet
+                    - generic [ref=e396]: BETA
+                  - generic [ref=e397]: Slide Deck
+                - button "Customize Slide Deck" [ref=e842]:
+                  - img [ref=e400]: edit
+            - button "Video Overview" [ref=e843] [cursor=pointer]:
+              - generic [ref=e406]:
+                - img [ref=e408]: subscriptions
+                - generic [ref=e409]: Video Overview
+            - button "Mind Map" [ref=e844] [cursor=pointer]:
+              - generic [ref=e413]:
+                - img [ref=e415]: flowchart
+                - generic [ref=e416]: Mind Map
+            - button "Reports" [ref=e845] [cursor=pointer]:
+              - generic [ref=e420]:
+                - img [ref=e422]: auto_tab_group
+                - generic [ref=e423]: Reports
+            - button "Flashcards" [ref=e846] [cursor=pointer]:
+              - generic [ref=e426]:
+                - generic [ref=e427]:
+                  - img [ref=e429]: cards_star
+                  - generic [ref=e430]: Flashcards
+                - button "Customize Flashcards" [ref=e847]:
+                  - img [ref=e433]: edit
+            - button "Quiz" [ref=e848] [cursor=pointer]:
+              - generic [ref=e438]:
+                - generic [ref=e439]:
+                  - img [ref=e441]: quiz
+                  - generic [ref=e442]: Quiz
+                - button "Customize Quiz" [ref=e849]:
+                  - img [ref=e445]: edit
+            - button "Infographic" [ref=e850] [cursor=pointer]:
+              - generic [ref=e450]:
+                - generic [ref=e451]:
+                  - generic [ref=e452]:
+                    - img [ref=e453]: stacked_bar_chart
+                    - generic [ref=e454]: BETA
+                  - generic [ref=e455]: Infographic
+                - button "Customize Infographic" [ref=e851]:
+                  - img [ref=e458]: edit
+            - button "Data Table" [ref=e852] [cursor=pointer]:
+              - generic [ref=e463]:
+                - generic [ref=e464]:
+                  - img [ref=e466]: table_view
+                  - generic [ref=e467]: Data Table
+                - button "Customize Data Table" [ref=e853]:
+                  - img [ref=e470]: edit
+          - generic [ref=e474]:
+            - generic [ref=e478] [cursor=pointer]:
+              - button "The Full Stack Architect 10 sources · 18d ago" [ref=e854]
+              - generic:
+                - img: tablet
+                - generic:
+                  - generic:
+                    - generic: The Full Stack Architect
+                  - generic: 10 sources · 18d ago
+              - button "More" [ref=e855]:
+                - img [ref=e484]: more_vert
+            - button "Add note" [ref=e856]:
+              - img [ref=e488]: sticky_note_2
+              - generic [ref=e489]: Add note
+    - contentinfo [ref=e492]: NotebookLM can be inaccurate; please double check its responses.

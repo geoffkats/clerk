@@ -19,7 +19,7 @@ const agentscopeLogoStyle: React.CSSProperties = {
 function AgentScopeLogo() {
   return (
     <img
-      src="/agentscope.svg"
+      src="/copaw-symbol.svg"
       alt=""
       width={AGENTSCOPE_LOGO_SIZE}
       height={AGENTSCOPE_LOGO_SIZE}

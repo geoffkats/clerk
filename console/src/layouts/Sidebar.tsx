@@ -19,6 +19,7 @@ import {
   Settings,
   Plug,
   Gauge,
+  DollarSign,
 } from "lucide-react";
 import { MessageSquareMore } from "lucide-react";
 
@@ -35,6 +36,7 @@ const keyToPath: Record<string, string> = {
   models: "/models",
   environments: "/environments",
   usage: "/usage",
+  payments: "/payments",
   "agent-config": "/agent-config",
   whatsapp: "/whatsapp",
 };
@@ -147,6 +149,11 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
           key: "usage",
           label: t("nav.usage"),
           icon: <Gauge size={16} />,
+        },
+        {
+          key: "payments",
+          label: "Payments",
+          icon: <DollarSign size={16} />,
         },
       ],
     },

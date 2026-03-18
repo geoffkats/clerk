@@ -15,6 +15,7 @@ import MCPPage from "../../pages/Agent/MCP";
 import ModelsPage from "../../pages/Settings/Models";
 import EnvironmentsPage from "../../pages/Settings/Environments";
 import UsagePage from "../../pages/Settings/Usage";
+import PaymentsPage from "../../pages/Settings/Payments";
 import WhatsAppPage from "../../pages/WhatsApp";
 
 const { Content } = Layout;
@@ -31,6 +32,7 @@ const pathToKey: Record<string, string> = {
   "/models": "models",
   "/environments": "environments",
   "/usage": "usage",
+  "/payments": "payments",
   "/agent-config": "agent-config",
   "/whatsapp": "whatsapp",
 };
@@ -66,6 +68,7 @@ export default function MainLayout() {
               <Route path="/models" element={<ModelsPage />} />
               <Route path="/environments" element={<EnvironmentsPage />} />
               <Route path="/usage" element={<UsagePage />} />
+              <Route path="/payments" element={<PaymentsPage />} />
               <Route path="/agent-config" element={<AgentConfigPage />} />
                             <Route path="/whatsapp" element={<WhatsAppPage />} />
               <Route path="/" element={<Chat />} />
