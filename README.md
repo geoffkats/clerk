@@ -97,6 +97,41 @@ copaw app --bind lan     # bind to 0.0.0.0 for phones/tablets on your LAN
 
 ![Console](https://img.alicdn.com/imgextra/i4/O1CN01iuGyNc1mNwsUU5NQI_!!6000000004943-2-tps-3822-2070.png)
 
+### Docker Compose
+
+If you want Clerk V.5 in Docker with persistent app data:
+
+```bash
+cp .env.docker.example .env.docker
+docker compose up --build -d
+```
+
+Then open **http://127.0.0.1:8088/** in your browser.
+
+What persists:
+
+- `config.json`
+- `jobs.json`
+- `HEARTBEAT.md`
+- custom skills, memory, models
+- environment variables saved from the Console
+
+All of that is stored in the Docker volume mounted at `/app/working`.
+
+Useful commands:
+
+```bash
+docker compose logs -f clerk
+docker compose down
+docker compose down -v   # also removes Clerk working data
+```
+
+Notes:
+
+- The Docker image still uses `copaw` internally for CLI/package compatibility.
+- Edit `.env.docker` to change the port, enabled channels, or startup log level.
+- Browser tasks use the built-in Chromium/Xvfb stack already included in the image.
+
 ### One-line install (beta, continuously improving)
 
 No Python required — the installer handles everything:

@@ -29,7 +29,7 @@ from ..providers import load_providers_json
 SECURITY_WARNING = """
 Security warning — please read.
 
-CoPaw is a personal assistant that runs in your own environment. It can connect to
+Clerk is a personal assistant that runs in your own environment. It can connect to
 channels (DingTalk, Feishu, QQ, Discord, iMessage, etc.) and run skills that read
 files, run commands, and call external APIs. By default it is a single-operator
 boundary: one trusted user. A malicious or confused prompt can lead the agent to

@@ -1,0 +1,479 @@
+- generic [active] [ref=e1]:
+  - heading "Accessibility links" [level=1] [ref=e2]
+  - generic:
+    - generic:
+      - link "Skip to main content" [ref=e3] [cursor=pointer]
+      - link "Accessibility help" [ref=e4] [cursor=pointer]:
+        - /url: https://support.google.com/websearch/answer/181196?hl=en-UG
+      - link "Accessibility feedback" [ref=e5] [cursor=pointer]
+  - generic [ref=e10]:
+    - search [ref=e11]:
+      - generic [ref=e13]:
+        - link "Go to Google Home" [ref=e15] [cursor=pointer]:
+          - /url: https://www.google.com/webhp?hl=en&sa=X&ved=0ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQPAgJ
+          - img [ref=e16]
+        - generic [ref=e18]:
+          - generic [ref=e19]:
+            - combobox "Search" [ref=e22]: Top 3 Fintech trends in East Africa 2026 Top 3 Fintech trends in East Africa 2026
+            - generic [ref=e23]:
+              - button "Clear" [ref=e25] [cursor=pointer]:
+                - img [ref=e27]
+              - generic [ref=e30]:
+                - button "Search by voice" [ref=e31] [cursor=pointer]:
+                  - img [ref=e32]
+                - button "Search by image" [ref=e34] [cursor=pointer]:
+                  - img [ref=e35]
+          - button "Search" [ref=e37] [cursor=pointer]:
+            - img [ref=e40]
+    - generic [ref=e43]:
+      - button "Search Labs" [ref=e45] [cursor=pointer]:
+        - img [ref=e46]
+      - button "Google apps" [ref=e49] [cursor=pointer]:
+        - img [ref=e50]
+      - 'button "Google Account: Kato Geoffrey (katogeoffreyg@gmail.com)" [ref=e54] [cursor=pointer]':
+        - img [ref=e55]
+  - generic [ref=e57]:
+    - generic [ref=e62]:
+      - heading "Filters and topics" [level=1] [ref=e63]
+      - navigation [ref=e64]:
+        - generic [ref=e68]:
+          - list [ref=e69]:
+            - listitem [ref=e70]:
+              - link "AI Mode" [ref=e73] [cursor=pointer]:
+                - /url: /search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&udm=50&source=hp&fbs=ADc_l-aN0CWEZBOHjofHoaMMDiKp0UJuhqwKhR0QUhF54-6jIYFfWbU_Clyew-1Wh7zkL7EUcewkj-Y5mEXWvVf2-8S7JwVKiSvr_7KtEyhTBuz8m2lrKcLgOr0lsiZM-oP-89a1zbWSrrBBcuNJqWN-_qjnUXdpbFyvND1GysecUrWAg6AnKuASIKp8uoMvUUIZUZFnm7vLf5o5OAa1tgtaa4rPnCUTVw&aep=1&ntc=1&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ2J8OegQIERAE
+                - generic [ref=e76]: AI Mode
+            - listitem [ref=e77]:
+              - link "All" [disabled] [ref=e78]:
+                - generic [ref=e80]: All
+            - listitem [ref=e81]:
+              - link "News" [ref=e82] [cursor=pointer]:
+                - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&q=Top+3+Fintech+trends+in+East+Africa+2026&tbm=nws&source=lnms&fbs=ADc_l-aN0CWEZBOHjofHoaMMDiKp0UJuhqwKhR0QUhF54-6jIYFfWbU_Clyew-1Wh7zkL7EUcewkj-Y5mEXWvVf2-8S7JwVKiSvr_7KtEyhTBuz8m2lrKcLgOr0lsiZM-oP-89a1zbWSrrBBcuNJqWN-_qjnUXdpbFyvND1GysecUrWAg6AnKuASIKp8uoMvUUIZUZFnm7vLf5o5OAa1tgtaa4rPnCUTVw&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ0pQJegQIFxAB
+                - generic [ref=e84]: News
+            - listitem [ref=e85]:
+              - link "Images" [ref=e86] [cursor=pointer]:
+                - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&udm=2&fbs=ADc_l-aN0CWEZBOHjofHoaMMDiKp0UJuhqwKhR0QUhF54-6jIYFfWbU_Clyew-1Wh7zkL7EUcewkj-Y5mEXWvVf2-8S7JwVKiSvr_7KtEyhTBuz8m2lrKcLgOr0lsiZM-oP-89a1zbWSrrBBcuNJqWN-_qjnUXdpbFyvND1GysecUrWAg6AnKuASIKp8uoMvUUIZUZFnm7vLf5o5OAa1tgtaa4rPnCUTVw&q=Top+3+Fintech+trends+in+East+Africa+2026&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQtKgLegQIFhAB
+                - generic [ref=e88]: Images
+            - listitem [ref=e89]:
+              - link "Videos" [ref=e90] [cursor=pointer]:
+                - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&udm=7&fbs=ADc_l-aN0CWEZBOHjofHoaMMDiKp0UJuhqwKhR0QUhF54-6jIYFfWbU_Clyew-1Wh7zkL7EUcewkj-Y5mEXWvVf2-8S7JwVKiSvr_7KtEyhTBuz8m2lrKcLgOr0lsiZM-oP-89a1zbWSrrBBcuNJqWN-_qjnUXdpbFyvND1GysecUrWAg6AnKuASIKp8uoMvUUIZUZFnm7vLf5o5OAa1tgtaa4rPnCUTVw&q=Top+3+Fintech+trends+in+East+Africa+2026&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQtKgLegQIExAB
+                - generic [ref=e92]: Videos
+            - listitem [ref=e93]:
+              - link "Forums" [ref=e94] [cursor=pointer]:
+                - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&udm=18&fbs=ADc_l-aN0CWEZBOHjofHoaMMDiKp0UJuhqwKhR0QUhF54-6jIYFfWbU_Clyew-1Wh7zkL7EUcewkj-Y5mEXWvVf2-8S7JwVKiSvr_7KtEyhTBuz8m2lrKcLgOr0lsiZM-oP-89a1zbWSrrBBcuNJqWN-_qjnUXdpbFyvND1GysecUrWAg6AnKuASIKp8uoMvUUIZUZFnm7vLf5o5OAa1tgtaa4rPnCUTVw&q=Top+3+Fintech+trends+in+East+Africa+2026&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQs6gLegQIFRAB
+                - generic [ref=e96]: Forums
+            - listitem [ref=e97]:
+              - link "Short videos" [ref=e98] [cursor=pointer]:
+                - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&udm=39&fbs=ADc_l-aN0CWEZBOHjofHoaMMDiKp0UJuhqwKhR0QUhF54-6jIYFfWbU_Clyew-1Wh7zkL7EUcewkj-Y5mEXWvVf2-8S7JwVKiSvr_7KtEyhTBuz8m2lrKcLgOr0lsiZM-oP-89a1zbWSrrBBcuNJqWN-_qjnUXdpbFyvND1GysecUrWAg6AnKuASIKp8uoMvUUIZUZFnm7vLf5o5OAa1tgtaa4rPnCUTVw&q=Top+3+Fintech+trends+in+East+Africa+2026&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQs6gLegQIEhAB
+                - generic [ref=e100]: Short videos
+            - listitem [ref=e101]:
+              - button "More filters" [ref=e102] [cursor=pointer]:
+                - generic "More filters" [ref=e103]:
+                  - generic [ref=e104]:
+                    - generic [ref=e105]: More
+                    - img [ref=e107]
+          - button "Tools" [ref=e110] [cursor=pointer]:
+            - generic [ref=e112]:
+              - generic [ref=e113]: Tools
+              - img [ref=e115]
+    - generic [ref=e121]:
+      - generic [ref=e122]:
+        - heading "Search Results" [level=1] [ref=e123]
+        - generic [ref=e134]:
+          - heading "AI overview" [level=1] [ref=e135]
+          - generic [ref=e142]:
+            - generic [ref=e147]:
+              - generic [ref=e149]:
+                - generic [ref=e150]:
+                  - img [ref=e151]
+                  - generic [ref=e153]: AI Overview
+                - button "About this result" [ref=e157]:
+                  - img [ref=e159]
+              - generic [ref=e180]:
+                - generic [ref=e183]:
+                  - generic [ref=e184]:
+                    - generic [ref=e185]: In 2026, East African fintech is dominated by AI-driven lending, embedded finance, and regulatory-focused infrastructure. AI powers instant, alternative credit scoring for informal workers, while embedded finance integrates payments into non-financial apps
+                    - text: . Increased regulation and interoperability are securing cross-border transactions and driving digital identity adoption.
+                    - button "DPO Pay by Network (+3) – View related links" [ref=e188] [cursor=pointer]:
+                      - generic [ref=e189]:
+                        - img "DPO Pay by Network" [ref=e190]
+                        - generic [ref=e191]:
+                          - generic [ref=e192]: DPO Pay by Network
+                          - generic [ref=e193]: "+3"
+                  - generic [ref=e194]:
+                    - strong [ref=e195]:
+                      - text: "1."
+                      - link "AI-Powered Lending and Credit Scoring" [ref=e197] [cursor=pointer]:
+                        - /url: https://www.google.com/search?q=AI-Powered+Lending+and+Credit+Scoring&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n6epqppG1-3ZAafezeF10Rp5aw-Ag%3A1773915451945&source=hp&ei=O827abH8N7uCi-gPnO2kgQI&iflsig=AFdpzrgAAAAAabvbSxanddojW6sKzOGHEWvyXiPDoP1x&ved=2ahUKEwifueCN3quTAxWESP4FHWQZB_YQgK4QegQIAhAB&uact=5&oq=Top+3+Fintech+trends+in+East+Africa+2026&gs_lp=Egdnd3Mtd2l6IihUb3AgMyBGaW50ZWNoIHRyZW5kcyBpbiBFYXN0IEFmcmljYSAyMDI2SC5QAFgAcAB4AJABAJgBAKABAKoBALgBA8gBAPgBAZgCAKACAJgDAJIHAKAHALIHALgHAMIHAMgHAIAIAQ&sclient=gws-wiz&mstk=AUtExfDYx2WXsnWo_rf0F5eMHHcghKarrb_-rGCkxjhHbao-fXk2ry4sElWKGklXcMFCCujm-y9_qxMehegEFyNb_LP3F2MioDgCfniwhAlN_ZwhvCOgxcQnjpLLYQiR_CZqeFJnMLNaiF44Gdk_ZTz6jeoxrbBYSOPE5fz5BkVp38WHr7Q&csui=3
+                    - text: Traditional credit models are being replaced by AI systems that analyze transaction behavior and real-time mobile money data. This shift allows for faster credit approvals (within minutes) and extends financial services to previously excluded groups, including youth and informal workers.
+                    - button [ref=e200] [cursor=pointer]:
+                      - generic [ref=e201]:
+                        - img [ref=e202]
+                        - generic [ref=e204]: FinTech Futures
+                  - generic [ref=e205]:
+                    - strong [ref=e206]:
+                      - text: "2."
+                      - link [ref=e208] [cursor=pointer]:
+                        - /url: https://www.google.com/search?q=Embedded+Finance+and+Payments&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n6epqppG1-3ZAafezeF10Rp5aw-Ag%3A1773915451945&source=hp&ei=O827abH8N7uCi-gPnO2kgQI&iflsig=AFdpzrgAAAAAabvbSxanddojW6sKzOGHEWvyXiPDoP1x&ved=2ahUKEwifueCN3quTAxWESP4FHWQZB_YQgK4QegQIAxAB&uact=5&oq=Top+3+Fintech+trends+in+East+Africa+2026&gs_lp=Egdnd3Mtd2l6IihUb3AgMyBGaW50ZWNoIHRyZW5kcyBpbiBFYXN0IEFmcmljYSAyMDI2SC5QAFgAcAB4AJABAJgBAKABAKoBALgBA8gBAPgBAZgCAKACAJgDAJIHAKAHALIHALgHAMIHAMgHAIAIAQ&sclient=gws-wiz&mstk=AUtExfDYx2WXsnWo_rf0F5eMHHcghKarrb_-rGCkxjhHbao-fXk2ry4sElWKGklXcMFCCujm-y9_qxMehegEFyNb_LP3F2MioDgCfniwhAlN_ZwhvCOgxcQnjpLLYQiR_CZqeFJnMLNaiF44Gdk_ZTz6jeoxrbBYSOPE5fz5BkVp38WHr7Q&csui=3
+                        - text: Embedded Finance and Payments
+                    - text: Fintech services are becoming invisible, embedded into non-financial digital products and platforms. This includes the rapid adoption of "Buy Now, Pay Later" (BNPL) schemes and integrated, user-centric payments in e-commerce apps to enhance customer experience.
+                    - button [ref=e211] [cursor=pointer]:
+                      - generic [ref=e212]:
+                        - img [ref=e213]
+                        - generic [ref=e214]:
+                          - generic [ref=e215]: Panagiotis' FinTech Newsletter
+                          - generic [ref=e216]: "+4"
+                  - generic [ref=e217]:
+                    - strong [ref=e218]:
+                      - text: "3."
+                      - link [ref=e220] [cursor=pointer]:
+                        - /url: https://www.google.com/search?q=Regulatory+Technology+%28RegTech%29+and+Digital+ID+Integration&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n6epqppG1-3ZAafezeF10Rp5aw-Ag%3A1773915451945&source=hp&ei=O827abH8N7uCi-gPnO2kgQI&iflsig=AFdpzrgAAAAAabvbSxanddojW6sKzOGHEWvyXiPDoP1x&ved=2ahUKEwifueCN3quTAxWESP4FHWQZB_YQgK4QegQIBBAB&uact=5&oq=Top+3+Fintech+trends+in+East+Africa+2026&gs_lp=Egdnd3Mtd2l6IihUb3AgMyBGaW50ZWNoIHRyZW5kcyBpbiBFYXN0IEFmcmljYSAyMDI2SC5QAFgAcAB4AJABAJgBAKABAKoBALgBA8gBAPgBAZgCAKACAJgDAJIHAKAHALIHALgHAMIHAMgHAIAIAQ&sclient=gws-wiz&mstk=AUtExfDYx2WXsnWo_rf0F5eMHHcghKarrb_-rGCkxjhHbao-fXk2ry4sElWKGklXcMFCCujm-y9_qxMehegEFyNb_LP3F2MioDgCfniwhAlN_ZwhvCOgxcQnjpLLYQiR_CZqeFJnMLNaiF44Gdk_ZTz6jeoxrbBYSOPE5fz5BkVp38WHr7Q&csui=3
+                        - text: Regulatory Technology (RegTech) and Digital ID Integration
+                    - text: Governments in Kenya, Uganda, and Rwanda are strengthening regulatory sandboxes and enforcing strict data privacy standards (e.g., Data Protection Act enforcement). This trend focuses on integrating national eIDs with mobile wallets to facilitate secure, compliant cross-border payments, reducing fraud.
+                    - button [ref=e223] [cursor=pointer]:
+                      - generic [ref=e224]:
+                        - img [ref=e225]
+                        - generic [ref=e226]:
+                          - generic [ref=e227]: DPO Pay by Network
+                          - generic [ref=e228]: "+1"
+                  - strong [ref=e230]: "Additional Emerging Trends:"
+                  - list [ref=e231]:
+                    - listitem [ref=e232]:
+                      - generic [ref=e233]:
+                        - strong [ref=e234]: "Green/Climate-Adaptive Finance:"
+                        - text: Growing focus on financial products that assist with climate resilience.
+                    - listitem [ref=e235]:
+                      - generic [ref=e236]:
+                        - strong [ref=e237]: "Tokenization & Digital Assets:"
+                        - text: The rise of tokenized assets for secure digital transactions.
+                      - button [ref=e240] [cursor=pointer]:
+                        - generic [ref=e241]:
+                          - img [ref=e242]
+                          - generic [ref=e243]:
+                            - generic [ref=e244]: jumo.world
+                            - generic [ref=e245]: "+1"
+                - generic [ref=e252]:
+                  - list [ref=e254]:
+                    - listitem [ref=e255]:
+                      - generic [ref=e256]:
+                        - link "Investing in fintech in Africa - Jumo World. Opens in new tab." [ref=e257] [cursor=pointer]:
+                          - /url: https://jumo.world/investing-in-fintech-in-africa/#:~:text=As%20digital%20infrastructure%20deepens%20and,inclusive%20finance%2C%20get%20in%20touch.
+                        - generic [ref=e259]:
+                          - generic [ref=e260]: Investing in fintech in Africa - Jumo World
+                          - generic [ref=e261]: 22 Aug 2025 — As digital infrastructure deepens and regulatory environments evolve, the next decade will see rapid advances in embedded finance,
+                          - generic [ref=e262]:
+                            - generic [ref=e267]: jumo.world
+                            - button "About this result" [ref=e269] [cursor=pointer]:
+                              - img [ref=e270]
+                    - listitem [ref=e274]:
+                      - generic [ref=e275]:
+                        - 'link "The Future of African Fintech: Key Trends for 2025–2030. Opens in new tab." [ref=e276] [cursor=pointer]':
+                          - /url: https://unipesa.com/blog/the-future-of-african-fintech-trends-to-watch-in-2025-2030#:~:text=Countries%20like%20Kenya%2C%20Nigeria%2C%20and,product%20but%20power%20entire%20ecosystems.
+                        - generic [ref=e278]:
+                          - generic [ref=e279]: "The Future of African Fintech: Key Trends for 2025–2030"
+                          - generic [ref=e280]: "6 Nov 2025 — Countries like Kenya, Nigeria, and South Africa are already refining fintech licensing frameworks. The goal is clear: create envir..."
+                          - generic [ref=e281]:
+                            - generic [ref=e286]: Unipesa
+                            - button [ref=e288] [cursor=pointer]:
+                              - img [ref=e289]
+                    - listitem [ref=e293]:
+                      - generic [ref=e294]:
+                        - link [ref=e295] [cursor=pointer]:
+                          - /url: https://dpogroup.com/blog/data-privacy-trends-africa-2026/
+                        - generic [ref=e297]:
+                          - generic [ref=e298]: Top 5 Data Privacy Trends Transforming Africa's Fintech Landscape ...
+                          - generic [ref=e299]: 30 Jan 2026 — Top 5 Data Privacy Trends Transforming Africa's Fintech Landscape in 2026 * Strengthened Data Privacy Regulations and Compliance. ...
+                          - generic [ref=e300]:
+                            - generic [ref=e305]: DPO Pay by Network
+                            - button [ref=e307] [cursor=pointer]:
+                              - img [ref=e308]
+                  - button [ref=e313] [cursor=pointer]:
+                    - generic [ref=e314]: Show all
+            - button "Show more AI Overview" [ref=e318]:
+              - generic [ref=e320] [cursor=pointer]:
+                - generic [ref=e321]: Show more
+                - img [ref=e323]
+      - main [ref=e326]:
+        - generic [ref=e330]:
+          - generic [ref=e334]:
+            - generic [ref=e337]:
+              - 'link "Fintech Kenya 2026: Landscape Overview, Growth Drivers, ... SDK.finance https://sdk.finance › Blog › FinTech" [ref=e339] [cursor=pointer]':
+                - /url: https://sdk.finance/blog/fintech-kenya-2025-landscape-overview-growth-drivers-and-barriers/
+                - 'heading "Fintech Kenya 2026: Landscape Overview, Growth Drivers, ..." [level=3] [ref=e340]'
+                - generic [ref=e345]:
+                  - generic [ref=e347]: SDK.finance
+                  - generic [ref=e349]: https://sdk.finance › Blog › FinTech
+              - button "About this result" [ref=e350] [cursor=pointer]:
+                - img [ref=e353]
+            - generic [ref=e356]:
+              - generic [ref=e357]: 2 Jan 2026 —
+              - generic [ref=e358]:
+                - text: "1."
+                - emphasis [ref=e359]: Early-stage capital bottlenecks
+                - text: · 2. Pattern-based investment bias · 3. High cost of foreign debt · 4. Gaps in investor storytelling · 5.
+              - link "Read more" [ref=e360] [cursor=pointer]:
+                - /url: https://sdk.finance/blog/fintech-kenya-2025-landscape-overview-growth-drivers-and-barriers/#:~:text=1.%20Early%2Dstage%20capital%20bottlenecks&text=2.%20Pattern%2Dbased%20investment%20bias&text=3.%20High%20cost%20of%20foreign,debt&text=4.%20Gaps%20in%20investor%20storytelling&text=5.%20Internal%20readiness%20issues
+            - img "Rated 4.3 out of 5, (24) user reviews" [ref=e365]:
+              - text: "4.3"
+              - img [ref=e366]
+              - text: (24)
+          - generic [ref=e372]:
+            - generic [ref=e375]:
+              - 'link "Succeeding in FinTech in Africa 2026: From Growth at All ... TransUnion Africa https://www.transunionafrica.com › succeeding-in-fintec..." [ref=e377] [cursor=pointer]':
+                - /url: https://www.transunionafrica.com/lp/succeeding-in-fintech-in-africa-2026
+                - 'heading "Succeeding in FinTech in Africa 2026: From Growth at All ..." [level=3] [ref=e378]'
+                - generic [ref=e383]:
+                  - generic [ref=e385]: TransUnion Africa
+                  - generic [ref=e387]: https://www.transunionafrica.com › succeeding-in-fintec...
+              - button "About this result" [ref=e388] [cursor=pointer]:
+                - img [ref=e391]
+            - generic [ref=e394]:
+              - generic [ref=e395]:
+                - text: African FinTechs head into 2026 with
+                - emphasis [ref=e396]: ambitious plans, tighter margins and closer scrutiny
+                - text: . Mobile access keeps widening and customers want simple, ...
+              - link "Read more" [ref=e397] [cursor=pointer]:
+                - /url: https://www.transunionafrica.com/lp/succeeding-in-fintech-in-africa-2026#:~:text=African%20FinTechs%20head%20into%202026,customers%20want%20simple%2C%20fast%20journeys.
+          - generic [ref=e401]:
+            - generic [ref=e404]:
+              - link "Financial Technology in East Africa East African Development Bank https://www.eadb.org › ... › Speeches & Articles" [ref=e406] [cursor=pointer]:
+                - /url: https://www.eadb.org/news-events/speeches-articles/financial-technology-in-east-africa/
+                - heading "Financial Technology in East Africa" [level=3] [ref=e407]
+                - generic [ref=e412]:
+                  - generic [ref=e414]: East African Development Bank
+                  - generic [ref=e416]: https://www.eadb.org › ... › Speeches & Articles
+              - button "About this result" [ref=e417] [cursor=pointer]:
+                - img [ref=e420]
+            - generic [ref=e423]:
+              - text: Innovations in financial technology have also spread to benefit other sectors, both in the public and private sector. The healthcare, education and retail ...
+              - link "Read more" [ref=e424] [cursor=pointer]:
+                - /url: https://www.eadb.org/news-events/speeches-articles/financial-technology-in-east-africa/#:~:text=Innovations%20in%20financial%20technology%20have,market%20development%20across%20East%20Africa.
+            - generic [ref=e426]: "Missing: Top ‎trends"
+          - generic [ref=e430]:
+            - generic [ref=e433]:
+              - 'link "African Fintech Trends 2026: Stablecoin, Banking Licenses ... LinkedIn · John Haule 40+ reactions · 1 month ago" [ref=e435] [cursor=pointer]':
+                - /url: https://www.linkedin.com/posts/john-haule-891049149_i-wrote-about-top-10-patterns-for-african-activity-7428475355063238656-7zD-
+                - 'heading "African Fintech Trends 2026: Stablecoin, Banking Licenses ..." [level=3] [ref=e436]'
+                - generic [ref=e441]:
+                  - generic [ref=e443]: LinkedIn · John Haule
+                  - generic [ref=e445]: 40+ reactions · 1 month ago
+              - button "About this result" [ref=e446] [cursor=pointer]:
+                - img [ref=e449]
+            - generic [ref=e452]:
+              - generic [ref=e453]:
+                - text: African
+                - emphasis [ref=e454]: Fintech Trends 2026
+                - text: ": Stablecoin, Banking Licenses, Remittance Expansion ... Stablecoins are becoming real infrastructure not hype."
+              - link "Read more" [ref=e455] [cursor=pointer]:
+                - /url: https://www.linkedin.com/posts/john-haule-891049149_i-wrote-about-top-10-patterns-for-african-activity-7428475355063238656-7zD-#:~:text=African%20Fintech%20Trends%202026%3A%20Stablecoin%2C,Banking%20Licenses%2C%20Remittance%20Expansion&text=Stablecoins%20are%20becoming%20real%20infrastructure,not%20hype.
+          - generic [ref=e459]:
+            - generic [ref=e462]:
+              - 'link "The Future of African Fintech: Key Trends for 2025–2030 Unipesa https://unipesa.com › Category: Expansion" [ref=e464] [cursor=pointer]':
+                - /url: https://unipesa.com/blog/the-future-of-african-fintech-trends-to-watch-in-2025-2030
+                - 'heading "The Future of African Fintech: Key Trends for 2025–2030" [level=3] [ref=e465]'
+                - generic [ref=e470]:
+                  - generic [ref=e472]: Unipesa
+                  - generic [ref=e474]: "https://unipesa.com › Category: Expansion"
+              - button "About this result" [ref=e475] [cursor=pointer]:
+                - img [ref=e478]
+            - generic [ref=e481]:
+              - generic [ref=e482]: 6 Nov 2025 —
+              - generic [ref=e483]:
+                - text: Explore the top fintech trends shaping Africa from 2025 to 2030 —
+                - emphasis [ref=e484]: digital banking, AI-driven finance, blockchain
+                - text: ", and cross-border ..."
+          - generic [ref=e488]:
+            - generic [ref=e491]:
+              - link "The three predictions for fintech in Africa next year Business Daily https://www.businessdailyafrica.com › ... › Columnists" [ref=e493] [cursor=pointer]:
+                - /url: https://www.businessdailyafrica.com/bd/opinion-analysis/columnists/the-three-predictions-for-fintech-in-africa-next-year-5301738
+                - heading "The three predictions for fintech in Africa next year" [level=3] [ref=e494]
+                - generic [ref=e499]:
+                  - generic [ref=e501]: Business Daily
+                  - generic [ref=e503]: https://www.businessdailyafrica.com › ... › Columnists
+              - button "About this result" [ref=e504] [cursor=pointer]:
+                - img [ref=e507]
+            - generic [ref=e510]:
+              - generic [ref=e511]: 18 Dec 2025 —
+              - generic [ref=e512]:
+                - text: In
+                - emphasis [ref=e513]: "2026"
+                - text: ", we shall likely see regional consolidation, with a few dominant payment rails connecting multiple countries and offering ..."
+              - link "Read more" [ref=e514] [cursor=pointer]:
+                - /url: https://www.businessdailyafrica.com/bd/opinion-analysis/columnists/the-three-predictions-for-fintech-in-africa-next-year-5301738#:~:text=In%202026%2C%20we%20shall%20likely,multiple%20countries%20and%20offering%20interoperability.
+          - generic [ref=e518]:
+            - generic [ref=e521]:
+              - link "Top Fintech Trends by Country Fintech News Africa https://fintechnews.africa › top-fintech-trends-by-country" [ref=e523] [cursor=pointer]:
+                - /url: https://fintechnews.africa/top-fintech-trends-by-country/
+                - heading "Top Fintech Trends by Country" [level=3] [ref=e524]
+                - generic [ref=e529]:
+                  - generic [ref=e531]: Fintech News Africa
+                  - generic [ref=e533]: https://fintechnews.africa › top-fintech-trends-by-country
+              - button "About this result" [ref=e534] [cursor=pointer]:
+                - img [ref=e537]
+            - generic [ref=e540]:
+              - generic [ref=e541]:
+                - text: Top Fintech Trends by Country ·
+                - emphasis [ref=e542]: Nigeria Lays Groundwork for Open Banking
+                - text: · Kenya Central Bank Outlining Open Banking Ambitions · Mobile Money Boom Lays Foundation ...
+              - link "Read more" [ref=e543] [cursor=pointer]:
+                - /url: https://fintechnews.africa/top-fintech-trends-by-country/#:~:text=Top%20Fintech%20Trends%20by%20Country&text=Nigeria%20Lays%20Groundwork%20for%20Open,Banking&text=Kenya%20Central%20Bank%20Outlining%20Open,Banking%20Ambitions&text=Mobile%20Money%20Boom%20Lays%20Foundation,for%20Fintech%20In%20Kenya
+          - generic [ref=e547]:
+            - generic [ref=e550]:
+              - 'link "What''s next for African tech: 5 key predictions for 2026 TechCabal https://insights.techcabal.com › whats-next-for-african-t..." [ref=e552] [cursor=pointer]':
+                - /url: https://insights.techcabal.com/whats-next-for-african-tech-5-key-predictions-for-2026/
+                - 'heading "What''s next for African tech: 5 key predictions for 2026" [level=3] [ref=e553]'
+                - generic [ref=e558]:
+                  - generic [ref=e560]: TechCabal
+                  - generic [ref=e562]: https://insights.techcabal.com › whats-next-for-african-t...
+              - button "About this result" [ref=e563] [cursor=pointer]:
+                - img [ref=e566]
+            - generic [ref=e569]:
+              - generic [ref=e570]: 13 Jan 2026 —
+              - generic [ref=e571]:
+                - text: "Five predictions for African tech in 2026: M&A consolidation, AI data centers,"
+                - emphasis [ref=e572]: fintech pivots
+                - text: ", and the shift to profitability over growth."
+            - generic [ref=e574]:
+              - text: "Missing: trends ‎| Show results with:"
+              - link "trends" [ref=e575] [cursor=pointer]:
+                - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&q=Top+3+Fintech+%22trends%22+in+East+Africa+2026&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ5t4CegQINxAB
+          - generic [ref=e579]:
+            - generic [ref=e582]:
+              - 'link "Latest Fintech Trends in Africa: 2026 Growth & Risks Explained techcityng.com https://www.techcityng.com › latest-fintech-trends-in-af..." [ref=e584] [cursor=pointer]':
+                - /url: https://www.techcityng.com/latest-fintech-trends-in-africa-2026-growth-risks-explained/
+                - 'heading "Latest Fintech Trends in Africa: 2026 Growth & Risks Explained" [level=3] [ref=e585]'
+                - generic [ref=e590]:
+                  - generic [ref=e592]: techcityng.com
+                  - generic [ref=e594]: https://www.techcityng.com › latest-fintech-trends-in-af...
+              - button "About this result" [ref=e595] [cursor=pointer]:
+                - img [ref=e598]
+            - generic [ref=e601]:
+              - generic [ref=e602]: 2 Mar 2026 —
+              - generic [ref=e603]:
+                - text: "1."
+                - emphasis [ref=e604]: Embedded finance and Banking-as-a-Service adoption
+                - text: · 2. AI for credit, underwriting, and fraud prevention · 3. BNPL, alternative lending, and ...
+              - link "Read more" [ref=e605] [cursor=pointer]:
+                - /url: https://www.techcityng.com/latest-fintech-trends-in-africa-2026-growth-risks-explained/#:~:text=1.%20Embedded%20finance%20and%20Banking%2Das%2Da%2DService,adoption&text=2.%20AI%20for%20credit%2C%20underwriting%2C,and%20fraud%20prevention&text=3.%20BNPL%2C%20alternative%20lending%2C%20and,SME%20credit%20innovation
+          - generic [ref=e609]:
+            - generic [ref=e612]:
+              - link "#105 - 2026, the Year of African Fintech's Mid-Life Crisis Substack · Frontier Fintech Newsletter 10+ likes · 2 months ago" [ref=e614] [cursor=pointer]:
+                - /url: https://frontierfintech.substack.com/p/105-2026-the-year-of-african-fintechs
+                - heading "#105 - 2026, the Year of African Fintech's Mid-Life Crisis" [level=3] [ref=e615]
+                - generic [ref=e620]:
+                  - generic [ref=e622]: Substack · Frontier Fintech Newsletter
+                  - generic [ref=e624]: 10+ likes · 2 months ago
+              - button "About this result" [ref=e625] [cursor=pointer]:
+                - img [ref=e628]
+            - generic [ref=e631]:
+              - text: The regulatory focus is moving beyond simple licensing to active digitisation. Expect to see Central Banks prioritising national payment ...
+              - link "Read more" [ref=e632] [cursor=pointer]:
+                - /url: https://frontierfintech.substack.com/p/105-2026-the-year-of-african-fintechs#:~:text=The%20regulatory%20focus%20is%20moving,sovereign%20control%20over%20payment%20rails.
+        - generic [ref=e634]:
+          - generic [ref=e639]:
+            - heading "People also search for" [level=2] [ref=e641]
+            - generic [ref=e643]:
+              - generic [ref=e644]:
+                - link "FinTech in East Africa" [ref=e648] [cursor=pointer]:
+                  - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&q=FinTech+in+East+Africa&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ1QJ6BAg6EAE
+                  - generic [ref=e649]:
+                    - generic [ref=e654]: FinTech in East Africa
+                    - img [ref=e658]
+                - link "Fintech firms" [ref=e663] [cursor=pointer]:
+                  - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&q=Fintech+firms&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ1QJ6BAg9EAE
+                  - generic [ref=e664]:
+                    - generic [ref=e669]: Fintech firms
+                    - img [ref=e673]
+                - link "Fintech in Africa pdf" [ref=e678] [cursor=pointer]:
+                  - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&q=Fintech+in+Africa+pdf&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ1QJ6BAg-EAE
+                  - generic [ref=e679]:
+                    - generic [ref=e684]: Fintech in Africa pdf
+                    - img [ref=e688]
+                - link "Fintech Nairobi" [ref=e693] [cursor=pointer]:
+                  - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&q=Fintech+Nairobi&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ1QJ6BAg_EAE
+                  - generic [ref=e694]:
+                    - generic [ref=e699]: Fintech Nairobi
+                    - img [ref=e703]
+              - generic [ref=e705]:
+                - link "Fintech in africa report" [ref=e709] [cursor=pointer]:
+                  - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&q=Fintech+in+africa+report&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ1QJ6BAhAEAE
+                  - generic [ref=e710]:
+                    - generic [ref=e715]: Fintech in africa report
+                    - img [ref=e719]
+                - link "Fintech Uganda Ltd" [ref=e724] [cursor=pointer]:
+                  - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&q=Fintech+Uganda+Ltd&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ1QJ6BAhBEAE
+                  - generic [ref=e725]:
+                    - generic [ref=e730]: Fintech Uganda Ltd
+                    - img [ref=e734]
+                - link "Association of fintech" [ref=e739] [cursor=pointer]:
+                  - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&q=Association+of+fintech&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ1QJ6BAg7EAE
+                  - generic [ref=e740]:
+                    - generic [ref=e745]: Association of fintech
+                    - img [ref=e749]
+                - link "Fastest growing companies in Kenya" [ref=e754] [cursor=pointer]:
+                  - /url: /search?sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&q=Fastest+growing+companies+in+Kenya&sa=X&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ1QJ6BAg8EAE
+                  - generic [ref=e755]:
+                    - generic [ref=e760]: Fastest growing companies in Kenya
+                    - img [ref=e764]
+          - navigation [ref=e766]:
+            - heading "Page navigation" [level=1] [ref=e767]
+            - text: "1"
+            - link "Page 2" [ref=e770] [cursor=pointer]:
+              - /url: /search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&ei=Us27aeD_CeGN9u8P1dbMqAI&start=10&sa=N&sstk=Af77f_dVtntXux2OrnOar031TjlZcCy-qla3nQ-pMB_WZJdLMxXgKzUuxyy4Ea6_-TeZbOsiUIEsQbNMzfNFaXMU0xJrLDjy0Wkuzg&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ8tMDegQIChAE
+              - text: "2"
+            - link "Page 3" [ref=e772] [cursor=pointer]:
+              - /url: /search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&ei=Us27aeD_CeGN9u8P1dbMqAI&start=20&sa=N&sstk=Af77f_dVtntXux2OrnOar031TjlZcCy-qla3nQ-pMB_WZJdLMxXgKzUuxyy4Ea6_-TeZbOsiUIEsQbNMzfNFaXMU0xJrLDjy0Wkuzg&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ8tMDegQIChAG
+              - text: "3"
+            - link "Page 4" [ref=e774] [cursor=pointer]:
+              - /url: /search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&ei=Us27aeD_CeGN9u8P1dbMqAI&start=30&sa=N&sstk=Af77f_dVtntXux2OrnOar031TjlZcCy-qla3nQ-pMB_WZJdLMxXgKzUuxyy4Ea6_-TeZbOsiUIEsQbNMzfNFaXMU0xJrLDjy0Wkuzg&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ8tMDegQIChAI
+              - text: "4"
+            - link "Page 5" [ref=e776] [cursor=pointer]:
+              - /url: /search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&ei=Us27aeD_CeGN9u8P1dbMqAI&start=40&sa=N&sstk=Af77f_dVtntXux2OrnOar031TjlZcCy-qla3nQ-pMB_WZJdLMxXgKzUuxyy4Ea6_-TeZbOsiUIEsQbNMzfNFaXMU0xJrLDjy0Wkuzg&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ8tMDegQIChAK
+              - text: "5"
+            - link "Page 6" [ref=e778] [cursor=pointer]:
+              - /url: /search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&ei=Us27aeD_CeGN9u8P1dbMqAI&start=50&sa=N&sstk=Af77f_dVtntXux2OrnOar031TjlZcCy-qla3nQ-pMB_WZJdLMxXgKzUuxyy4Ea6_-TeZbOsiUIEsQbNMzfNFaXMU0xJrLDjy0Wkuzg&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ8tMDegQIChAM
+              - text: "6"
+            - link "Page 7" [ref=e780] [cursor=pointer]:
+              - /url: /search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&ei=Us27aeD_CeGN9u8P1dbMqAI&start=60&sa=N&sstk=Af77f_dVtntXux2OrnOar031TjlZcCy-qla3nQ-pMB_WZJdLMxXgKzUuxyy4Ea6_-TeZbOsiUIEsQbNMzfNFaXMU0xJrLDjy0Wkuzg&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ8tMDegQIChAO
+              - text: "7"
+            - link "Page 8" [ref=e782] [cursor=pointer]:
+              - /url: /search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&ei=Us27aeD_CeGN9u8P1dbMqAI&start=70&sa=N&sstk=Af77f_dVtntXux2OrnOar031TjlZcCy-qla3nQ-pMB_WZJdLMxXgKzUuxyy4Ea6_-TeZbOsiUIEsQbNMzfNFaXMU0xJrLDjy0Wkuzg&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ8tMDegQIChAQ
+              - text: "8"
+            - link "Page 9" [ref=e784] [cursor=pointer]:
+              - /url: /search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&ei=Us27aeD_CeGN9u8P1dbMqAI&start=80&sa=N&sstk=Af77f_dVtntXux2OrnOar031TjlZcCy-qla3nQ-pMB_WZJdLMxXgKzUuxyy4Ea6_-TeZbOsiUIEsQbNMzfNFaXMU0xJrLDjy0Wkuzg&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ8tMDegQIChAS
+              - text: "9"
+            - link "Page 10" [ref=e786] [cursor=pointer]:
+              - /url: /search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&ei=Us27aeD_CeGN9u8P1dbMqAI&start=90&sa=N&sstk=Af77f_dVtntXux2OrnOar031TjlZcCy-qla3nQ-pMB_WZJdLMxXgKzUuxyy4Ea6_-TeZbOsiUIEsQbNMzfNFaXMU0xJrLDjy0Wkuzg&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ8tMDegQIChAU
+              - text: "10"
+            - heading "Next" [level=2] [ref=e788]:
+              - link "Next" [ref=e789] [cursor=pointer]:
+                - /url: /search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n58Dl5Rpv2GagMBIN1RHec9gxQDEw:1773915474169&ei=Us27aeD_CeGN9u8P1dbMqAI&start=10&sa=N&sstk=Af77f_dVtntXux2OrnOar031TjlZcCy-qla3nQ-pMB_WZJdLMxXgKzUuxyy4Ea6_-TeZbOsiUIEsQbNMzfNFaXMU0xJrLDjy0Wkuzg&ved=2ahUKEwjg8MuN3quTAxXhhv0HHVUrEyUQ8NMDegQIChAW
+                - generic [ref=e791]: Next
+        - navigation
+    - contentinfo [ref=e792]:
+      - heading "Footer links" [level=1] [ref=e793]
+      - generic [ref=e797]:
+        - generic [ref=e800]:
+          - generic [ref=e801]: Results are personalised
+          - generic [ref=e802]: "-"
+          - link "Try without personalisation" [ref=e804] [cursor=pointer]:
+            - /url: https://www.google.com/search?q=Top+3+Fintech+trends+in+East+Africa+2026&sca_esv=ae95eeef493796b7&sxsrf=ANbL-n6epqppG1-3ZAafezeF10Rp5aw-Ag:1773915451945&source=hp&ei=O827abH8N7uCi-gPnO2kgQI&iflsig=AFdpzrgAAAAAabvbSxanddojW6sKzOGHEWvyXiPDoP1x&ved=0ahUKEwjxhf6C3quTAxU7wQIHHZw2KSAQ4dUDCB4&uact=5&oq=Top+3+Fintech+trends+in+East+Africa+2026&gs_lp=Egdnd3Mtd2l6IihUb3AgMyBGaW50ZWNoIHRyZW5kcyBpbiBFYXN0IEFmcmljYSAyMDI2SC5QAFgAcAB4AJABAJgBAKABAKoBALgBA8gBAPgBAZgCAKACAJgDAJIHAKAHALIHALgHAMIHAMgHAIAIAQ&sclient=gws-wiz&peek_pws=0
+            - generic [ref=e805]: Try without personalisation
+        - generic [ref=e807]:
+          - text: Uganda
+          - generic [ref=e809]:
+            - button "Namungoona, Kampala - Based on your places (Home)" [ref=e811] [cursor=pointer]:
+              - generic [ref=e812]: Namungoona, Kampala
+              - generic [ref=e814]:
+                - text: "-"
+                - generic [ref=e815]: Based on your places (Home)
+            - text: "-"
+            - button "Update location" [ref=e817] [cursor=pointer]: Update location
+        - generic [ref=e820]:
+          - link "Help" [ref=e821] [cursor=pointer]:
+            - /url: https://support.google.com/websearch/?p=ws_results_help&hl=en-UG&fg=1
+          - link "Send feedback" [ref=e822] [cursor=pointer]:
+            - /url: "#"
+          - link "Privacy" [ref=e823] [cursor=pointer]:
+            - /url: https://policies.google.com/privacy?hl=en-UG&fg=1
+          - link "Terms" [ref=e824] [cursor=pointer]:
+            - /url: https://policies.google.com/terms?hl=en-UG&fg=1

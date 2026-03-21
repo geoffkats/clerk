@@ -15,13 +15,44 @@ import os
 from pathlib import Path
 from typing import Optional
 
+from ..constant import WORKING_DIR
+
 _ENVS_DIR = Path(__file__).resolve().parent
-_ENVS_JSON = _ENVS_DIR / "envs.json"
+_LEGACY_ENVS_JSON = _ENVS_DIR / "envs.json"
+
+
+def _default_envs_json_path() -> Path:
+    """Return the default env store path.
+
+    Store envs under the working directory so Docker/bind-mounted setups keep
+    runtime secrets across container rebuilds and restarts.
+    """
+    configured = os.environ.get("COPAW_ENVS_FILE", "").strip()
+    if configured:
+        return Path(configured).expanduser().resolve()
+    return (WORKING_DIR / "envs.json").resolve()
 
 
 def get_envs_json_path() -> Path:
     """Return the default envs.json path."""
-    return _ENVS_JSON
+    return _default_envs_json_path()
+
+
+def _resolve_read_path(path: Optional[Path]) -> Path:
+    """Choose the best path to read envs from.
+
+    When migrating from older installs, fall back to the legacy package-local
+    env store if the new working-dir path does not exist yet.
+    """
+    if path is not None:
+        return path
+
+    preferred = get_envs_json_path()
+    if preferred.is_file():
+        return preferred
+    if _LEGACY_ENVS_JSON.is_file():
+        return _LEGACY_ENVS_JSON
+    return preferred
 
 
 # ------------------------------------------------------------------
@@ -60,8 +91,7 @@ def load_envs(
     path: Optional[Path] = None,
 ) -> dict[str, str]:
     """Load env vars from envs.json."""
-    if path is None:
-        path = get_envs_json_path()
+    path = _resolve_read_path(path)
     if not path.is_file():
         return {}
     try:
@@ -79,10 +109,10 @@ def save_envs(
     path: Optional[Path] = None,
 ) -> None:
     """Write env vars to envs.json and sync to ``os.environ``."""
-    old = load_envs(path)
-
     if path is None:
         path = get_envs_json_path()
+
+    old = load_envs(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(envs, fh, indent=2, ensure_ascii=False)

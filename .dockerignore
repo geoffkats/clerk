@@ -1,58 +1,69 @@
-# Git and IDE
+# Git and editor metadata
 .git
-.gitignore
 .idea
 .vscode
-*.md
-!README.md
 
-# Python dev and cache
+# Python virtualenvs and caches
 __pycache__
 *.py[cod]
 *$py.class
 .venv
 venv
-uv.lock
 .pytest_cache
-.coverage
-htmlcov
-.tox
 .mypy_cache
 .ruff_cache
+.tox
+.coverage
+htmlcov
 
-# Tests (not needed in runtime image)
-tests
-test.py
-*_test.py
-pytest.ini
-.pre-commit-config.yaml
-.flake8
-.eslintrc
-.stylelintrc
-
-# Frontend: exclude build artifacts; ship pre-built src/console/dist in image
-website
-console/node_modules
-console/dist
-console/.vite
+# Frontend dependency caches and transient build caches  
 node_modules
 **/node_modules
-**/dist
-!src/copaw/console/dist
-!src/copaw/console/dist/**
+console/.vite
 **/.vite
+# Console dist built in Docker stage, but can be bind-mounted for dev
+# console/dist
 
-# Example and local config (mount at runtime instead)
-example
-config.json
-jobs.json
-sessions_mount_dir
-
-# Misc
-.env
-.env.*
-!.env.example
+# OS and log noise
 .DS_Store
 *.log
-logs
-cookbook
+logs/
+
+# Exclude local browser state and DroidClaw artifacts from the image.
+browser_session
+**/browser_session
+agents/droidclaw
+agents/droidclaw/**
+
+# Working directory - bind mounted in development, copied in production
+working/
+
+# Large snapshots and one-off scripts (exclude from image builds)
+snapshot*.json
+snapshot*.md
+snapshot*.yaml
+
+# Documentation — not needed inside the image
+docs/
+*.md
+!README.md
+
+# Google Workspace MCP server — now included in Docker
+# google-workspace-mcp-server/
+
+# MCP servers — separate services
+mcp_servers/
+
+# Deploy scripts not needed inside the image (except entrypoint)
+scripts/
+!deploy/
+
+# Secrets and local config; injected at runtime via env/volumes
+.env
+.env.*
+# credentials.json  # Allow copying for development
+# token.json       # Allow copying for development
+
+# Development files
+docker-compose.dev.yml
+deploy/Dockerfile.dev

@@ -1,0 +1,110 @@
+# Build and Push Docker Image
+name: Build and Deploy Clerk Docker Image
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}/copaw-clerk
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./deploy/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Test image
+        run: |
+          docker run --rm ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest python -c "
+          import copaw
+          import google_workspace_mcp
+          print('✅ Image built successfully with all dependencies')
+          "
+
+  create-installer:
+    needs: build-and-push
+    runs-on: windows-latest
+    if: startsWith(github.ref, 'refs/tags/')
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update installer with correct image tag
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $installerPath = "scripts/install-clerk.ps1"
+          $content = Get-Content $installerPath -Raw
+          $content = $content -replace 'ghcr.io/your-username/copaw-clerk:latest', "ghcr.io/${{ github.repository }}/copaw-clerk:$tag"
+          Set-Content -Path $installerPath -Value $content
+
+      - name: Create release assets
+        run: |
+          # Create installer package
+          Compress-Archive -Path "scripts/install-clerk.ps1", "USER_GUIDE.md" -DestinationPath "clerk-installer.zip"
+          
+          # Create standalone batch installer
+          $batchInstaller = @"
+          @echo off
+          title Clerk V.5 Installer
+          
+          echo Downloading PowerShell installer...
+          powershell -Command "Invoke-WebRequest -Uri 'https://github.com/${{ github.repository }}/releases/latest/download/install-clerk.ps1' -OutFile 'install-clerk.ps1'"
+          
+          echo Running installer...
+          powershell -ExecutionPolicy Bypass -File install-clerk.ps1
+          
+          pause
+          "@
+          
+          $batchInstaller | Out-File -FilePath "install-clerk.bat" -Encoding ASCII
+
+      - name: Upload Release Assets
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ github.event.release.upload_url }}
+          asset_path: ./clerk-installer.zip
+          asset_name: clerk-installer.zip
+          asset_content_type: application/zip

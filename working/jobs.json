@@ -1,0 +1,129 @@
+{
+  "jobs": [
+    {
+      "dispatch": {
+        "channel": "console",
+        "meta": {},
+        "mode": "stream",
+        "target": {
+          "session_id": "main",
+          "user_id": "main"
+        },
+        "type": "channel"
+      },
+      "enabled": true,
+      "id": "email-daily-digest",
+      "meta": {
+        "created_by": "github_copilot",
+        "description": "Automatically send email digest of 8 recent emails to katogeoffreyg@gmail.com every day at 08:30 UTC"
+      },
+      "name": "Daily Email Digest",
+      "request": {
+        "input": "Send me my inbox digest using the email automation script. Run: powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\User\\.copaw\\scripts\\email\\send-inbox-digest.ps1\" -Recipient \"katogeoffreyg@gmail.com\" -Count 8 -Account \"Geoffkats\"",
+        "session_id": "main",
+        "user_id": "main"
+      },
+      "runtime": {
+        "max_concurrency": 1,
+        "misfire_grace_seconds": 60,
+        "timeout_seconds": 120
+      },
+      "schedule": {
+        "cron": "30 8 * * *",
+        "timezone": "UTC",
+        "type": "cron"
+      },
+      "task_type": "agent",
+      "text": null
+    },
+    {
+      "dispatch": {
+        "channel": "console",
+        "meta": {},
+        "mode": "final",
+        "target": {
+          "session_id": "default",
+          "user_id": "default"
+        },
+        "type": "channel"
+      },
+      "enabled": true,
+      "id": "5af337ca-2458-4608-a78e-fedaccb8de4a",
+      "meta": {},
+      "name": "Jumia Robotics Email",
+      "request": {
+        "input": [
+          {
+            "content": [
+              {
+                "text": "send Jumia robotics results to synthilogicenterprise@gmail.com",
+                "type": "text"
+              }
+            ],
+            "role": "user",
+            "type": "message"
+          }
+        ],
+        "session_id": "default",
+        "user_id": "default"
+      },
+      "runtime": {
+        "max_concurrency": 1,
+        "misfire_grace_seconds": 60,
+        "timeout_seconds": 120
+      },
+      "schedule": {
+        "cron": "30 12 * * *",
+        "timezone": "UTC",
+        "type": "cron"
+      },
+      "task_type": "agent",
+      "text": null
+    },
+    {
+      "dispatch": {
+        "channel": "console",
+        "meta": {},
+        "mode": "final",
+        "target": {
+          "session_id": "default",
+          "user_id": "default"
+        },
+        "type": "channel"
+      },
+      "enabled": false,
+      "id": "040b2356-049c-4d91-a0ec-492e7417e09f",
+      "meta": {},
+      "name": "LinkedIn Trending Tech Posts",
+      "request": {
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Please find the latest 10 trending tech posts on LinkedIn and email them to edward@codeacademyug.org.",
+                "type": "text"
+              }
+            ],
+            "role": "user",
+            "type": "message"
+          }
+        ],
+        "session_id": "default",
+        "user_id": "default"
+      },
+      "runtime": {
+        "max_concurrency": 1,
+        "misfire_grace_seconds": 60,
+        "timeout_seconds": 120
+      },
+      "schedule": {
+        "cron": "0 7 * * *",
+        "timezone": "UTC",
+        "type": "cron"
+      },
+      "task_type": "agent",
+      "text": null
+    }
+  ],
+  "version": 1
+}

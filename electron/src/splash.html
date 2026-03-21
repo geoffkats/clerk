@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Starting Clerk...</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            margin: 0 0 32px 0;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .status {
+            margin-top: 16px;
+            font-size: 12px;
+            opacity: 0.7;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .features {
+            position: absolute;
+            bottom: 20px;
+            text-align: center;
+            font-size: 11px;
+            opacity: 0.6;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">C</div>
+    <h1>Clerk V.5</h1>
+    <div class="subtitle">AI Agent Platform</div>
+    
+    <div class="loader"></div>
+    <div class="status" id="status">Starting AI backend...</div>
+    
+    <div class="features">
+        Local AI Models • Google Workspace • Browser Automation<br>
+        Private • Secure • No Cloud Required
+    </div>
+
+    <script>
+        const messages = [
+            "Starting AI backend...",
+            "Loading Ollama integration...",
+            "Initializing Google Workspace...",
+            "Preparing web interface...",
+            "Almost ready..."
+        ];
+        
+        let currentMessage = 0;
+        const statusEl = document.getElementById('status');
+        
+        setInterval(() => {
+            currentMessage = (currentMessage + 1) % messages.length;
+            statusEl.textContent = messages[currentMessage];
+        }, 2000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+{
+  "chats": [
+    {
+      "channel": "console",
+      "created_at": "2026-03-19T07:30:34.050802Z",
+      "id": "10c6dd4b-b28b-4c7f-bbd6-417972945703",
+      "meta": {},
+      "name": "Verify tra",
+      "session_id": "1773905422469",
+      "updated_at": "2026-03-19T07:47:21.584852",
+      "user_id": "default"
+    },
+    {
+      "channel": "console",
+      "created_at": "2026-03-19T07:47:33.993017Z",
+      "id": "990c5785-27de-46cc-a8d0-fc9bc2ef187e",
+      "meta": {},
+      "name": "check tran",
+      "session_id": "1773906446220",
+      "updated_at": "2026-03-19T08:10:56.362521",
+      "user_id": "default"
+    },
+    {
+      "channel": "console",
+      "created_at": "2026-03-19T09:58:54.000893Z",
+      "id": "0bbbb69d-b9bf-4df7-92c2-a8874cde3db5",
+      "meta": {},
+      "name": "Show me wh",
+      "session_id": "1773914329170",
+      "updated_at": "2026-03-19T09:59:12.689842",
+      "user_id": "default"
+    },
+    {
+      "channel": "console",
+      "created_at": "2026-03-19T09:58:56.550719Z",
+      "id": "d4810a46-9475-4d1b-9be3-0a2b492aa735",
+      "meta": {},
+      "name": "# Heartbea",
+      "session_id": "main",
+      "updated_at": "2026-03-20T09:40:57.353984",
+      "user_id": "main"
+    },
+    {
+      "channel": "console",
+      "created_at": "2026-03-19T10:00:52.446827Z",
+      "id": "d612a291-0638-462f-a9e7-5a6d201b9f2c",
+      "meta": {},
+      "name": "check my e",
+      "session_id": "1773914410010",
+      "updated_at": "2026-03-19T10:02:15.023621",
+      "user_id": "default"
+    },
+    {
+      "channel": "console",
+      "created_at": "2026-03-19T10:13:21.657462Z",
+      "id": "db3e47eb-edf5-4e47-822c-a79596f41714",
+      "meta": {},
+      "name": "Show me wh",
+      "session_id": "1773915198301",
+      "updated_at": "2026-03-19T10:31:06.713253",
+      "user_id": "default"
+    },
+    {
+      "channel": "console",
+      "created_at": "2026-03-19T10:40:09.460660Z",
+      "id": "4ac2bd7a-c87d-469a-a10a-46d2ffb80b10",
+      "meta": {},
+      "name": "Show me wh",
+      "session_id": "1773916574781",
+      "updated_at": "2026-03-19T10:57:41.649160",
+      "user_id": "default"
+    },
+    {
+      "channel": "console",
+      "created_at": "2026-03-19T12:30:06.898308Z",
+      "id": "2778a1dc-d817-4e41-bd8e-1942cdca092c",
+      "meta": {},
+      "name": "send Jumia",
+      "session_id": "default",
+      "updated_at": "2026-03-19T12:30:40.104237",
+      "user_id": "default"
+    },
+    {
+      "channel": "console",
+      "created_at": "2026-03-19T14:27:56.479196Z",
+      "id": "cda67df2-d457-45b3-80cc-00f9d2984d47",
+      "meta": {},
+      "name": "Create a p",
+      "session_id": "1773930334744",
+      "updated_at": "2026-03-19T14:38:08.160524",
+      "user_id": "default"
+    },
+    {
+      "channel": "console",
+      "created_at": "2026-03-19T15:42:34.417482Z",
+      "id": "d8585124-e9f6-427a-bee0-43a5f2732a02",
+      "meta": {},
+      "name": "beside wha",
+      "session_id": "1773934868282",
+      "updated_at": "2026-03-19T15:53:38.934086",
+      "user_id": "default"
+    },
+    {
+      "channel": "console",
+      "created_at": "2026-03-19T15:54:16.360511Z",
+      "id": "c3455bfb-7238-4c4a-b210-1e4f2b4b6cc4",
+      "meta": {},
+      "name": "create a p",
+      "session_id": "1773935621162",
+      "updated_at": "2026-03-19T15:56:36.082238",
+      "user_id": "default"
+    }
+  ],
+  "version": 1
+}

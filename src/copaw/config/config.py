@@ -248,27 +248,19 @@ class MCPConfig(BaseModel):
             ),
             "africa_payments": MCPClientConfig(
                 name="africa_payments_mcp",
-                description="African Payment Providers - M-Pesa, Paystack, MTN MoMo (Uganda)",
-                # Auto-enable if any payment provider API keys exist
-                enabled=bool(
-                    os.getenv("MPESA_CONSUMER_KEY")
-                    or os.getenv("PAYSTACK_SECRET_KEY")
-                    or os.getenv("MTN_MOMO_API_KEY")
-                    or os.getenv("AFRICA_PAYMENTS_ENABLED", "")
-                ),
-                command="npx",
-                args=["-y", "@kenyaclaw/africa-payments-mcp@latest"],
-                env={
-                    # M-Pesa credentials (supports Uganda)
-                    "MPESA_CONSUMER_KEY": os.getenv("MPESA_CONSUMER_KEY", ""),
-                    "MPESA_CONSUMER_SECRET": os.getenv("MPESA_CONSUMER_SECRET", ""),
-                    "MPESA_PASSKEY": os.getenv("MPESA_PASSKEY", ""),
-                    # Paystack credentials (supports Uganda)
-                    "PAYSTACK_SECRET_KEY": os.getenv("PAYSTACK_SECRET_KEY", ""),
-                    # MTN MoMo credentials (Uganda provider)
-                    "MTN_MOMO_API_KEY": os.getenv("MTN_MOMO_API_KEY", ""),
-                    "MTN_MOMO_ENV": os.getenv("MTN_MOMO_ENV", "sandbox"),
-                },
+                description="African Payment Providers - MTN MoMo Uganda (live integration)",
+                # Always enable since we have local config
+                enabled=True,
+                command="node",
+                args=[
+                    "mcp_servers/africa-payments-mcp/build/cli.js",
+                    "-c",
+                    "config.json",
+                    "--log-level",
+                    "info",
+                ],
+                env={},
+                cwd=".",  # Use workspace root where config.json lives
             ),
         },
     )
