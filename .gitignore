@@ -72,6 +72,10 @@ venv/
 .venv/
 providers.json
 
+# Secrets — never commit these
+credentials.json
+token.json
+
 # Logs
 logs/
 *.log
