@@ -2,6 +2,7 @@
 # pylint: disable=redefined-outer-name,unused-argument
 import mimetypes
 import os
+import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -173,12 +174,27 @@ _CONSOLE_STATIC_ENV = "COPAW_CONSOLE_STATIC_DIR"
 
 def _resolve_console_static_dir() -> str:
     if os.environ.get(_CONSOLE_STATIC_ENV):
-        return os.environ[_CONSOLE_STATIC_ENV]
+        env_path = Path(os.environ[_CONSOLE_STATIC_ENV])
+        if env_path.is_dir() and (env_path / "index.html").exists():
+            return str(env_path)
     # Shipped dist lives in copaw package as static data (not a Python pkg).
     pkg_dir = Path(__file__).resolve().parent.parent
-    candidate = pkg_dir / "console"
-    if candidate.is_dir() and (candidate / "index.html").exists():
-        return str(candidate)
+    for candidate in (pkg_dir / "console", pkg_dir / "console" / "dist"):
+        if candidate.is_dir() and (candidate / "index.html").exists():
+            return str(candidate)
+
+    # In frozen/packaged mode, data files usually live beside the executable.
+    exe_dir = Path(sys.executable).resolve().parent
+    for subdir in (
+        "console/dist",
+        "console",
+        "_internal/console/dist",
+        "_internal/copaw/console",
+    ):
+        candidate = exe_dir / subdir
+        if candidate.is_dir() and (candidate / "index.html").exists():
+            return str(candidate)
+
     cwd = Path(os.getcwd())
     for subdir in ("console/dist", "console_dist"):
         candidate = cwd / subdir

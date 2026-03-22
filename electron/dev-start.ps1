@@ -1,54 +1,96 @@
 # Development launcher for Clerk Electron app
-# This runs Clerk in development mode for testing
+# Fast inner-loop: backend + Vite HMR + Electron shell (no installer rebuild)
 
-Write-Host "🚀 Starting Clerk Desktop App (Development Mode)..." -ForegroundColor Green
+Write-Host "[INFO] Starting Clerk Desktop App (Development Mode)..." -ForegroundColor Green
 
 $electronDir = $PSScriptRoot
 $rootDir = Split-Path -Parent $electronDir
+$consoleDir = Join-Path $rootDir "console"
+$vitePort = 5173
 
-# Check if Node.js dependencies are installed
+Write-Host "[INFO] Verifying Python dependencies for Google Workspace MCP..." -ForegroundColor Cyan
+$requiredPyPackages = @(
+    "google-auth-oauthlib",
+    "google-auth-httplib2",
+    "google-api-python-client"
+)
+foreach ($pkg in $requiredPyPackages) {
+    python -m pip show $pkg | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[INFO] Installing missing package: $pkg" -ForegroundColor Yellow
+        python -m pip install $pkg
+        if ($LASTEXITCODE -ne 0) {
+            throw "Failed to install required Python package: $pkg"
+        }
+    }
+}
+
 if (-not (Test-Path (Join-Path $electronDir "node_modules"))) {
-    Write-Host "📦 Installing Node.js dependencies..." -ForegroundColor Yellow
+    Write-Host "[INFO] Installing Electron dependencies..." -ForegroundColor Yellow
     Push-Location $electronDir
     npm install
     Pop-Location
 }
 
-# Start the Python backend in the background
-Write-Host "🐍 Starting Clerk backend..." -ForegroundColor Cyan
-Push-Location $rootDir
-
-$backendProcess = Start-Process -FilePath "python" -ArgumentList "-m", "copaw" -PassThru -WindowStyle Hidden -RedirectStandardOutput "backend.log" -RedirectStandardError "backend-errors.log"
-
-# Wait a moment for backend to start
-Start-Sleep -Seconds 3
-
-# Check if backend is responding
-try {
-    $response = Invoke-WebRequest -Uri "http://127.0.0.1:8088/api/version" -TimeoutSec 5
-    Write-Host "   ✅ Backend started successfully" -ForegroundColor Green
-} catch {
-    Write-Host "   ⚠️ Backend may still be starting..." -ForegroundColor Yellow
+if (-not (Test-Path (Join-Path $consoleDir "node_modules"))) {
+    Write-Host "[INFO] Installing Console dependencies..." -ForegroundColor Yellow
+    Push-Location $consoleDir
+    npm install
+    Pop-Location
 }
 
-Pop-Location
+Write-Host "[INFO] Starting backend on :8088 ..." -ForegroundColor Cyan
+$backendLog = Join-Path $electronDir "backend.log"
+$backendErrLog = Join-Path $electronDir "backend-errors.log"
+$backendProcess = Start-Process -FilePath "python" -ArgumentList "-m", "copaw", "app", "--bind", "local", "--port", "8088" -WorkingDirectory $rootDir -PassThru -WindowStyle Hidden -RedirectStandardOutput $backendLog -RedirectStandardError $backendErrLog
 
-# Start Electron app in development mode
-Write-Host "⚡ Launching Electron interface..." -ForegroundColor Cyan
+Write-Host "[INFO] Starting Vite dev server on :$vitePort ..." -ForegroundColor Cyan
+$viteLog = Join-Path $electronDir "vite.log"
+$viteErrLog = Join-Path $electronDir "vite-errors.log"
+$npmCmd = (Get-Command "npm.cmd" -ErrorAction SilentlyContinue).Source
+if (-not $npmCmd) {
+    $npmCmd = "npm.cmd"
+}
+$viteProcess = Start-Process -FilePath $npmCmd -ArgumentList "run", "dev" -WorkingDirectory $consoleDir -PassThru -WindowStyle Hidden -RedirectStandardOutput $viteLog -RedirectStandardError $viteErrLog
+
+for ($i = 0; $i -lt 30; $i++) {
+    try {
+        Invoke-WebRequest -Uri "http://127.0.0.1:$vitePort" -TimeoutSec 2 | Out-Null
+        Write-Host "[OK] Vite dev server is ready" -ForegroundColor Green
+        break
+    } catch {
+        Start-Sleep -Milliseconds 500
+    }
+}
+
+try {
+    Invoke-WebRequest -Uri "http://127.0.0.1:8088/api/version" -TimeoutSec 5 | Out-Null
+    Write-Host "[OK] Backend is ready" -ForegroundColor Green
+} catch {
+    Write-Host "[WARN] Backend still warming up; continuing..." -ForegroundColor Yellow
+}
+
+Write-Host "[INFO] Launching Electron shell with HMR UI..." -ForegroundColor Cyan
 Push-Location $electronDir
 
 try {
+    $env:CLERK_UI_URL = "http://127.0.0.1:$vitePort"
     npm run dev
 } finally {
-    # Cleanup: Kill backend process when Electron closes
-    Write-Host "🛑 Stopping backend..." -ForegroundColor Yellow
+    Write-Host "[INFO] Stopping development processes..." -ForegroundColor Yellow
+
+    if ($viteProcess -and -not $viteProcess.HasExited) {
+        $viteProcess.Kill()
+    }
+
     if ($backendProcess -and -not $backendProcess.HasExited) {
         $backendProcess.Kill()
     }
-    
-    # Also kill any remaining Python processes running Clerk
+
     Get-Process | Where-Object { $_.ProcessName -eq "python" -and $_.CommandLine -like "*copaw*" } | Stop-Process -Force -ErrorAction SilentlyContinue
-    
+    Get-Process | Where-Object { $_.ProcessName -match "node|npm" } | Where-Object { $_.CommandLine -like "*vite*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+
+    Remove-Item Env:CLERK_UI_URL -ErrorAction SilentlyContinue
     Pop-Location
-    Write-Host "✅ Development session ended" -ForegroundColor Green
+    Write-Host "[INFO] Development session ended" -ForegroundColor Green
 }

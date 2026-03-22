@@ -1,12 +1,16 @@
 const { app, BrowserWindow, Menu, Tray, dialog, shell, ipcMain } = require('electron');
 const { spawn } = require('child_process');
+const http = require('http');
 const path = require('path');
-const fs = require('fs');
 const Store = require('electron-store');
+const { autoUpdater } = require('electron-updater');
 
 const store = new Store();
 const isDev = process.argv.includes('--dev');
 const isPackaged = app.isPackaged;
+const rootDir = path.resolve(__dirname, '..', '..');
+const APP_NAME = 'Clerk V.5';
+const APP_SUBTITLE = 'AI Agent Platform';
 
 let mainWindow = null;
 let tray = null;
@@ -16,19 +20,33 @@ let splashWindow = null;
 // App configuration
 const CLERK_PORT = 8088;
 const CLERK_URL = `http://127.0.0.1:${CLERK_PORT}`;
+const CLERK_UI_URL = process.env.CLERK_UI_URL || "";
 
 class ClerkApp {
   constructor() {
+    this.backendStderrTail = '';
+    this.startupMarkers = { appReadyAt: 0, backendSpawnedAt: 0, backendReadyAt: 0, windowShownAt: 0 };
+    this.performanceInterval = null;
+    this.autoUpdatesEnabled = false;
+    this.updateProvider = process.env.CLERK_UPDATE_PROVIDER || 'github';
+    this.updateGitHubOwner = process.env.CLERK_UPDATE_GITHUB_OWNER || 'geoffkats';
+    this.updateGitHubRepo = process.env.CLERK_UPDATE_GITHUB_REPO || 'My_employee';
+    this.updatePrivateRepo = process.env.CLERK_UPDATE_GITHUB_PRIVATE === '1';
+    this.updateChannel = process.env.CLERK_UPDATE_CHANNEL || store.get('update.channel', 'latest');
     this.setupApp();
   }
 
   setupApp() {
     // Handle app ready
-    app.whenReady().then(() => {
+    app.whenReady().then(async () => {
+      this.startupMarkers.appReadyAt = Date.now();
+      app.setName(APP_NAME);
       this.createSplashWindow();
-      this.startClerkBackend();
       this.setupTray();
       this.setupMenu();
+      this.configureAutoUpdates();
+      this.startPerformanceMonitor();
+      await this.startClerkBackend();
     });
 
     // Handle window closed
@@ -71,17 +89,22 @@ class ClerkApp {
 
   async startClerkBackend() {
     try {
-      const pythonPath = this.getPythonPath();
-      const clerkScript = this.getClerkScript();
+      const { command, args } = this.getBackendCommand();
+      this.startupMarkers.backendSpawnedAt = Date.now();
+      const backendExeDir = isPackaged
+        ? path.dirname(command)
+        : this.getResourcesPath();
+      const packagedConsoleDir = path.join(backendExeDir, 'console', 'dist');
 
       // Start Clerk backend
-      clerkProcess = spawn(pythonPath, ['-m', 'copaw'], {
+      clerkProcess = spawn(command, args, {
         cwd: this.getResourcesPath(),
         env: {
           ...process.env,
           COPAW_PORT: CLERK_PORT.toString(),
           COPAW_LOG_LEVEL: isDev ? 'DEBUG' : 'INFO',
-          COPAW_ENABLED_CHANNELS: 'console'
+          COPAW_ENABLED_CHANNELS: 'console',
+          COPAW_CONSOLE_STATIC_DIR: packagedConsoleDir,
         }
       });
 
@@ -90,7 +113,14 @@ class ClerkApp {
       });
 
       clerkProcess.stderr.on('data', (data) => {
-        console.error(`Clerk Error: ${data}`);
+        const chunk = String(data);
+        this.backendStderrTail = `${this.backendStderrTail}${chunk}`.slice(-4000);
+        console.error(`Clerk Error: ${chunk}`);
+      });
+
+      clerkProcess.on('error', (error) => {
+        this.backendStderrTail = `${this.backendStderrTail}\n${error.message}`.slice(-4000);
+        console.error('Clerk process spawn error:', error);
       });
 
       clerkProcess.on('close', (code) => {
@@ -99,6 +129,7 @@ class ClerkApp {
 
       // Wait for Clerk to start
       await this.waitForClerkReady();
+      this.startupMarkers.backendReadyAt = Date.now();
       
       // Close splash and create main window
       if (splashWindow) {
@@ -110,18 +141,25 @@ class ClerkApp {
 
     } catch (error) {
       console.error('Failed to start Clerk:', error);
-      this.showError('Failed to start Clerk backend', error.message);
+      const detail = this.backendStderrTail
+        ? `${error.message}\n\nRecent backend log:\n${this.backendStderrTail}`
+        : error.message;
+      this.showError('Failed to start Clerk backend', detail);
     }
   }
 
-  async waitForClerkReady(maxWait = 30000) {
+  async waitForClerkReady(maxWait = 120000) {
     const startTime = Date.now();
     
     while (Date.now() - startTime < maxWait) {
+      // Fail fast if the process already exited
+      if (clerkProcess && clerkProcess.exitCode !== null) {
+        throw new Error(`Clerk backend process exited with code ${clerkProcess.exitCode}`);
+      }
+
       try {
-        const fetch = require('node-fetch').default;
-        const response = await fetch(`${CLERK_URL}/api/version`);
-        if (response.ok) {
+        const ok = await this.checkVersionEndpoint();
+        if (ok) {
           return true;
         }
       } catch (error) {
@@ -131,7 +169,23 @@ class ClerkApp {
       await new Promise(resolve => setTimeout(resolve, 1000));
     }
     
-    throw new Error('Clerk backend failed to start within timeout');
+    throw new Error('Clerk backend failed to start within 2 minutes');
+  }
+
+  checkVersionEndpoint(timeoutMs = 3000) {
+    return new Promise((resolve, reject) => {
+      const req = http.get(`${CLERK_URL}/api/version`, (res) => {
+        // Drain response data to free socket.
+        res.resume();
+        resolve(res.statusCode >= 200 && res.statusCode < 300);
+      });
+
+      req.setTimeout(timeoutMs, () => {
+        req.destroy(new Error('health check timeout'));
+      });
+
+      req.on('error', reject);
+    });
   }
 
   createMainWindow() {
@@ -146,11 +200,13 @@ class ClerkApp {
         contextIsolation: true,
         webSecurity: !isDev
       },
-      titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default'
+      titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
+      title: APP_NAME
     });
 
-    // Load Clerk web interface
-    mainWindow.loadURL(CLERK_URL);
+    // In dev mode we can point to Vite for instant UI hot reload.
+    const uiTarget = CLERK_UI_URL || CLERK_URL;
+    mainWindow.loadURL(uiTarget);
 
     // Handle external links
     mainWindow.webContents.setWindowOpenHandler(({ url }) => {
@@ -166,6 +222,11 @@ class ClerkApp {
     // Handle window closed
     mainWindow.on('closed', () => {
       mainWindow = null;
+    });
+
+    mainWindow.once('ready-to-show', () => {
+      this.startupMarkers.windowShownAt = Date.now();
+      this.logStartupMetrics();
     });
   }
 
@@ -194,13 +255,20 @@ class ClerkApp {
       { type: 'separator' },
       {
         label: 'Check for Updates',
+        click: async () => {
+          await this.checkForUpdatesWithFeedback(true);
+        }
+      },
+      {
+        label: this.performanceInterval ? 'Disable Performance Monitor' : 'Enable Performance Monitor',
         click: () => {
-          // TODO: Implement auto-updater
-          dialog.showMessageBox(null, {
-            type: 'info',
-            title: 'Updates',
-            message: 'Auto-updater coming soon!'
-          });
+          if (this.performanceInterval) {
+            clearInterval(this.performanceInterval);
+            this.performanceInterval = null;
+          } else {
+            this.startPerformanceMonitor(true);
+          }
+          this.setupTray();
         }
       },
       { type: 'separator' },
@@ -213,7 +281,7 @@ class ClerkApp {
       }
     ]);
 
-    tray.setToolTip('Clerk V.5 - AI Agent Platform');
+    tray.setToolTip(`${APP_NAME} - ${APP_SUBTITLE} (v${app.getVersion()})`);
     tray.setContextMenu(contextMenu);
     
     // Double-click to show/hide
@@ -312,9 +380,9 @@ class ClerkApp {
             click: () => {
               dialog.showMessageBox(mainWindow, {
                 type: 'info',
-                title: 'About Clerk V.5',
-                message: 'Clerk V.5',
-                detail: 'AI Agent Platform with Ollama & Google Workspace\\n\\nVersion: 1.0.0\\nElectron: ' + process.versions.electron
+                title: `About ${APP_NAME}`,
+                message: APP_NAME,
+                detail: `${APP_SUBTITLE} with Ollama and Google Workspace\n\nVersion: ${app.getVersion()}\nElectron: ${process.versions.electron}\nNode.js: ${process.versions.node}`
               });
             }
           }
@@ -326,27 +394,27 @@ class ClerkApp {
     Menu.setApplicationMenu(menu);
   }
 
-  getPythonPath() {
+  getBackendCommand() {
     if (isPackaged) {
-      return path.join(process.resourcesPath, 'python', 'python.exe');
-    } else {
-      return 'python'; // Development mode
+      const packagedBackend = path.join(process.resourcesPath, 'python', 'clerk-backend', 'clerk-backend.exe');
+      return {
+        command: packagedBackend,
+        args: []
+      };
     }
-  }
 
-  getClerkScript() {
-    if (isPackaged) {
-      return path.join(process.resourcesPath, 'python', 'copaw');
-    } else {
-      return path.join(__dirname, '..', 'src', 'copaw');
-    }
+    const pythonPath = process.env.COPAW_PYTHON || 'python';
+    return {
+      command: pythonPath,
+      args: ['-m', 'copaw', 'app', '--bind', 'local', '--port', String(CLERK_PORT)]
+    };
   }
 
   getResourcesPath() {
     if (isPackaged) {
       return process.resourcesPath;
     } else {
-      return path.join(__dirname, '..');
+      return rootDir;
     }
   }
 
@@ -359,13 +427,161 @@ class ClerkApp {
     return path.join(__dirname, '..', 'assets', iconName);
   }
 
+  configureAutoUpdates() {
+    if (isDev) {
+      console.log('Auto-updates disabled in development mode.');
+      return;
+    }
+
+    try {
+      autoUpdater.autoDownload = false;
+      autoUpdater.autoInstallOnAppQuit = true;
+      autoUpdater.channel = this.updateChannel;
+
+      if (this.updateProvider === 'github') {
+        const releaseType = this.updateChannel === 'latest' ? 'release' : 'prerelease';
+        autoUpdater.setFeedURL({
+          provider: 'github',
+          owner: this.updateGitHubOwner,
+          repo: this.updateGitHubRepo,
+          private: this.updatePrivateRepo,
+          releaseType
+        });
+      }
+      this.autoUpdatesEnabled = true;
+
+      autoUpdater.on('error', (error) => {
+        console.error('Auto-update error:', error.message);
+      });
+
+      autoUpdater.on('update-available', async (info) => {
+        const response = await dialog.showMessageBox(mainWindow, {
+          type: 'info',
+          title: 'Update Available',
+          message: `A new version (${info.version}) is available.`,
+          detail: `Current version: ${app.getVersion()}\nChannel: ${this.updateChannel}`,
+          buttons: ['Download', 'Later'],
+          defaultId: 0,
+          cancelId: 1
+        });
+
+        if (response.response === 0) {
+          await autoUpdater.downloadUpdate();
+        }
+      });
+
+      autoUpdater.on('update-not-available', () => {
+        console.log(`No updates available on channel ${this.updateChannel}.`);
+      });
+
+      autoUpdater.on('update-downloaded', async (info) => {
+        const response = await dialog.showMessageBox(mainWindow, {
+          type: 'info',
+          title: 'Update Ready',
+          message: `Version ${info.version} has been downloaded.`,
+          detail: 'Restart now to apply the update.',
+          buttons: ['Restart Now', 'Later'],
+          defaultId: 0,
+          cancelId: 1
+        });
+
+        if (response.response === 0) {
+          autoUpdater.quitAndInstall();
+        }
+      });
+
+      setTimeout(() => {
+        this.checkForUpdatesWithFeedback(false).catch((error) => {
+          console.error('Background update check failed:', error.message);
+        });
+      }, 15000);
+    } catch (error) {
+      this.autoUpdatesEnabled = false;
+      console.error('Failed to initialize auto-updater:', error.message);
+    }
+  }
+
+  async checkForUpdatesWithFeedback(showDialog) {
+    if (!this.autoUpdatesEnabled) {
+      if (showDialog) {
+        await dialog.showMessageBox(mainWindow, {
+          type: 'warning',
+          title: 'Updates Not Configured',
+          message: 'Auto-updates are currently unavailable.',
+          detail: 'Set CLERK_UPDATE_GITHUB_OWNER, CLERK_UPDATE_GITHUB_REPO, and CLERK_UPDATE_CHANNEL for release builds.'
+        });
+      }
+      return;
+    }
+
+    if (showDialog) {
+      await dialog.showMessageBox(mainWindow, {
+        type: 'info',
+        title: 'Checking for Updates',
+        message: `Checking channel '${this.updateChannel}' for updates...`
+      });
+    }
+
+    await autoUpdater.checkForUpdates();
+  }
+
+  startPerformanceMonitor(forceEnable = false) {
+    const shouldEnable = forceEnable || isDev || process.env.COPAW_PERF_MONITOR === '1';
+    if (!shouldEnable || this.performanceInterval) {
+      return;
+    }
+
+    const sample = () => {
+      try {
+        const metrics = app.getAppMetrics();
+        const summary = metrics.map((m) => ({
+          pid: m.pid,
+          type: m.type,
+          cpuPercent: Number((m.cpu?.percentCPUUsage || 0).toFixed(2)),
+          memoryMB: Number(((m.memory?.workingSetSize || 0) / (1024 * 1024)).toFixed(1))
+        }));
+        console.log(`Perf sample (${new Date().toISOString()}):`, JSON.stringify(summary));
+      } catch (error) {
+        console.error('Performance sample failed:', error.message);
+      }
+    };
+
+    sample();
+    this.performanceInterval = setInterval(sample, 60000);
+  }
+
+  logStartupMetrics() {
+    const { appReadyAt, backendSpawnedAt, backendReadyAt, windowShownAt } = this.startupMarkers;
+    const toSeconds = (ms) => Number((ms / 1000).toFixed(2));
+    if (!(appReadyAt && backendSpawnedAt && backendReadyAt && windowShownAt)) {
+      return;
+    }
+
+    const metrics = {
+      appToBackendSpawnSec: toSeconds(backendSpawnedAt - appReadyAt),
+      backendBootSec: toSeconds(backendReadyAt - backendSpawnedAt),
+      readyToWindowSec: toSeconds(windowShownAt - backendReadyAt),
+      totalStartupSec: toSeconds(windowShownAt - appReadyAt)
+    };
+    console.log('Startup metrics:', JSON.stringify(metrics));
+  }
+
   showError(title, message) {
     dialog.showErrorBox(title, message);
   }
 
   cleanup() {
+    if (this.performanceInterval) {
+      clearInterval(this.performanceInterval);
+      this.performanceInterval = null;
+    }
+
     if (clerkProcess) {
-      clerkProcess.kill();
+      if (process.platform === 'win32' && clerkProcess.pid) {
+        spawn('taskkill', ['/pid', String(clerkProcess.pid), '/t', '/f']);
+      } else {
+        clerkProcess.kill();
+      }
       clerkProcess = null;
     }
   }

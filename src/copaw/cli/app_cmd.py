@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 import os
+import sys
 
 import click
 import uvicorn
@@ -97,8 +98,16 @@ def app_cmd(
             SuppressPathAccessLogFilter(paths),
         )
 
+    app_target: str | object = "copaw.app._app:app"
+    # In frozen executables (PyInstaller), string-based module resolution can fail.
+    # Import the ASGI app directly to avoid runtime import-string lookup issues.
+    if getattr(sys, "frozen", False):
+        from ..app._app import app as fastapi_app
+
+        app_target = fastapi_app
+
     uvicorn.run(
-        "copaw.app._app:app",
+        app_target,
         host=host,
         port=port,
         reload=reload,

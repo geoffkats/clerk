@@ -32,6 +32,29 @@ function Write-Warn { param([string]$Message) Write-Host "[copaw] " -ForegroundC
 function Write-Err  { param([string]$Message) Write-Host "[copaw] " -ForegroundColor Red -NoNewline; Write-Host $Message }
 function Stop-WithError { param([string]$Message) Write-Err $Message; exit 1 }
 
+function Get-DetectedSourceDir {
+    $candidates = @($PWD.Path)
+
+    if ($PSScriptRoot) {
+        $scriptCandidate = Split-Path $PSScriptRoot -Parent
+        if ($scriptCandidate) {
+            $candidates += $scriptCandidate
+        }
+    }
+
+    foreach ($candidate in $candidates) {
+        if (-not $candidate) { continue }
+
+        $rootPyproject = Join-Path $candidate "pyproject.toml"
+        $rootPackageDir = Join-Path $candidate "src\copaw"
+        if ((Test-Path $rootPyproject) -and (Test-Path $rootPackageDir)) {
+            return (Resolve-Path $candidate).Path
+        }
+    }
+
+    return $null
+}
+
 # ── Help ──────────────────────────────────────────────────────────────────────
 if ($Help) {
     @"
@@ -51,6 +74,15 @@ Environment:
   COPAW_HOME            Installation directory (default: ~/.copaw)
 "@
     exit 0
+}
+
+if ((-not $FromSource) -and (-not $SourceDir) -and (-not $Version)) {
+    $detectedSourceDir = Get-DetectedSourceDir
+    if ($detectedSourceDir) {
+        $FromSource = $true
+        $SourceDir = $detectedSourceDir
+        Write-Info "Detected local CoPaw repository at $SourceDir"
+    }
 }
 
 Write-Host "[copaw] " -ForegroundColor Green -NoNewline
@@ -148,6 +180,7 @@ if ($Extras) {
 
 $script:ConsoleCopied = $false
 $script:ConsoleAvailable = $false
+$script:BundledMcpCount = 0
 
 function Prepare-Console {
     param([string]$RepoDir)
@@ -214,6 +247,46 @@ function Cleanup-Console {
     }
 }
 
+function Get-BundledMcpDirectories {
+    param([string]$RepoDir)
+
+    $mcpDirs = @()
+    $googleWorkspaceDir = Join-Path $RepoDir "google-workspace-mcp-server"
+    if (Test-Path (Join-Path $googleWorkspaceDir "pyproject.toml")) {
+        $mcpDirs += $googleWorkspaceDir
+    }
+
+    $mcpServersRoot = Join-Path $RepoDir "mcp_servers"
+    if (Test-Path $mcpServersRoot) {
+        $mcpDirs += Get-ChildItem -Path $mcpServersRoot -Directory |
+            Where-Object { Test-Path (Join-Path $_.FullName "pyproject.toml") } |
+            ForEach-Object { $_.FullName }
+    }
+
+    return $mcpDirs
+}
+
+function Install-BundledMcps {
+    param(
+        [string]$RepoDir,
+        [string]$VenvPython
+    )
+
+    $mcpDirs = Get-BundledMcpDirectories $RepoDir
+    if ($mcpDirs.Count -eq 0) {
+        return
+    }
+
+    Write-Info "Installing bundled MCP packages..."
+    foreach ($mcpDir in $mcpDirs) {
+        $mcpName = Split-Path $mcpDir -Leaf
+        Write-Info "Installing bundled MCP: $mcpName"
+        uv pip install $mcpDir --python $VenvPython --prerelease=allow
+        if ($LASTEXITCODE -ne 0) { Stop-WithError "Failed to install bundled MCP: $mcpName" }
+        $script:BundledMcpCount += 1
+    }
+}
+
 $VenvCopaw = Join-Path $CopawVenv "Scripts\copaw.exe"
 
 if ($FromSource) {
@@ -224,6 +297,7 @@ if ($FromSource) {
         Write-Info "Installing package from source..."
         uv pip install "${SourceDir}${ExtrasSuffix}" --python $VenvPython --prerelease=allow
         if ($LASTEXITCODE -ne 0) { Stop-WithError "Installation from source failed" }
+        Install-BundledMcps -RepoDir $SourceDir -VenvPython $VenvPython
         Cleanup-Console $SourceDir
     } else {
         if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
@@ -238,6 +312,7 @@ if ($FromSource) {
             Write-Info "Installing package from source..."
             uv pip install "${cloneDir}${ExtrasSuffix}" --python $VenvPython --prerelease=allow
             if ($LASTEXITCODE -ne 0) { Stop-WithError "Installation from source failed" }
+            Install-BundledMcps -RepoDir $cloneDir -VenvPython $VenvPython
         } finally {
             if (Test-Path $cloneDir) {
                 Remove-Item -Path $cloneDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -289,6 +364,27 @@ if (-not (Test-Path $RealBin)) {
 Set-Content -Path $wrapperPath -Value $wrapperContent -Encoding UTF8
 Write-Info "Wrapper created at $wrapperPath"
 
+# Also create a clerk.ps1 wrapper alias
+$clerkWrapperPath = Join-Path $CopawBin "clerk.ps1"
+$clerkWrapperContent = @'
+# Clerk CLI wrapper — delegates to the uv-managed environment.
+$ErrorActionPreference = "Stop"
+
+$CopawHome = if ($env:COPAW_HOME) { $env:COPAW_HOME } else { Join-Path $HOME ".copaw" }
+$RealBin = Join-Path $CopawHome "venv\Scripts\clerk.exe"
+
+if (-not (Test-Path $RealBin)) {
+    Write-Error "Clerk environment not found at $CopawHome\venv"
+    Write-Error "Please reinstall: irm <install-url> | iex"
+    exit 1
+}
+
+& $RealBin @args
+'@
+
+Set-Content -Path $clerkWrapperPath -Value $clerkWrapperContent -Encoding UTF8
+Write-Info "Wrapper created at $clerkWrapperPath"
+
 # Also create a .cmd wrapper for use from cmd.exe
 $cmdWrapperPath = Join-Path $CopawBin "copaw.cmd"
 $cmdWrapperContent = @"
@@ -308,6 +404,25 @@ if not exist "%REAL_BIN%" (
 Set-Content -Path $cmdWrapperPath -Value $cmdWrapperContent -Encoding UTF8
 Write-Info "CMD wrapper created at $cmdWrapperPath"
 
+# Also create a .cmd wrapper alias for clerk
+$clerkCmdWrapperPath = Join-Path $CopawBin "clerk.cmd"
+$clerkCmdWrapperContent = @"
+@echo off
+REM Clerk CLI wrapper — delegates to the uv-managed environment.
+set "COPAW_HOME=%COPAW_HOME%"
+if "%COPAW_HOME%"=="" set "COPAW_HOME=%USERPROFILE%\.copaw"
+set "REAL_BIN=%COPAW_HOME%\venv\Scripts\clerk.exe"
+if not exist "%REAL_BIN%" (
+    echo Error: Clerk environment not found at %COPAW_HOME%\venv >&2
+    echo Please reinstall: irm ^<install-url^> ^| iex >&2
+    exit /b 1
+)
+"%REAL_BIN%" %*
+"@
+
+Set-Content -Path $clerkCmdWrapperPath -Value $clerkCmdWrapperContent -Encoding UTF8
+Write-Info "CMD wrapper created at $clerkCmdWrapperPath"
+
 # ── Step 5: Update PATH via User Environment Variable ────────────────────────
 $currentUserPath = [Environment]::GetEnvironmentVariable("Path", "User")
 if ($currentUserPath -notlike "*$CopawBin*") {
@@ -326,6 +441,9 @@ Write-Host ""
 # Install summary
 Write-Host "  Install location:  " -NoNewline; Write-Host "$CopawHome" -ForegroundColor White
 Write-Host "  Python:            " -NoNewline; Write-Host "$pyVersion" -ForegroundColor White
+if ($script:BundledMcpCount -gt 0) {
+    Write-Host "  Bundled MCPs:      " -NoNewline; Write-Host "$script:BundledMcpCount installed" -ForegroundColor Green
+}
 if ($script:ConsoleAvailable) {
     Write-Host "  Console (web UI):  " -NoNewline; Write-Host "available" -ForegroundColor Green
 } else {
@@ -338,6 +456,7 @@ Write-Host "To get started, open a new terminal and run:"
 Write-Host ""
 Write-Host "  copaw init" -ForegroundColor White -NoNewline; Write-Host "       # first-time setup"
 Write-Host "  copaw app" -ForegroundColor White -NoNewline; Write-Host "        # start CoPaw"
+Write-Host "  clerk app" -ForegroundColor White -NoNewline; Write-Host "        # alias of copaw app"
 Write-Host ""
 Write-Host "To upgrade later, re-run this installer."
 Write-Host "To uninstall, run: " -NoNewline

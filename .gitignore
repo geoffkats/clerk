@@ -76,6 +76,14 @@ providers.json
 logs/
 *.log
 
+# Electron bundled Python runtime and build output
+electron/python/
+electron/dist/
+electron/node_modules/
+
+# Browser automation session data
+browser_session/
+
 # vibe coding
 .claude
 openspec

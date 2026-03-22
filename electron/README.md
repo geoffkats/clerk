@@ -7,7 +7,7 @@ Transform Clerk into a standalone desktop application that users can install lik
 **For Users:**
 - 📥 Single installer file (like Discord, Slack, etc.)
 - 🚀 Double-click to install and run
-- 🔄 Auto-updates (when implemented)
+- 🔄 Auto-updates (release channel enabled)
 - 📱 System tray integration  
 - ⚡ No Docker, Python, or technical knowledge needed
 - 🔒 Everything runs locally and privately
@@ -21,9 +21,11 @@ Transform Clerk into a standalone desktop application that users can install lik
 
 ## 🚀 Quick Start
 
+Comprehensive documentation: `docs/CLERK_DESKTOP_RUNBOOK.md` and `docs/DESKTOP_DISTRIBUTION_GUIDE.md`.
+
 ### Development (Test Locally)
 ```powershell
-# Run in dev mode
+# Fast inner-loop development (backend + Vite HMR + Electron)
 cd electron
 .\dev-start.ps1
 ```
@@ -136,10 +138,45 @@ Clerk Desktop App
 ```
 
 ### Auto-Updates
-- Use `electron-updater` package
-- Check GitHub Releases for updates
-- Download and apply automatically
-- Notify users of available updates
+- Implemented with `electron-updater` + `electron-builder`
+- Uses a generic update feed with release channels (default `latest`)
+- Users can manually trigger checks from tray menu: **Check for Updates**
+- Update checks also run automatically after startup
+
+## 👤 End-User Installation (Windows)
+
+1. Download `Clerk V.5-Setup-<version>.exe` from the release page.
+2. Run the installer and allow Windows SmartScreen if prompted.
+3. Choose installation folder and finish setup.
+4. Launch **Clerk V.5** from Start Menu or desktop shortcut.
+5. Wait for splash screen to complete backend startup.
+6. Use tray icon for quick actions: Show Clerk, Open in Browser, Check for Updates, Quit.
+
+## 🔄 Release Channel Setup
+
+Use environment variables when building or launching release artifacts:
+
+```powershell
+$env:CLERK_UPDATE_PROVIDER = "github"
+$env:CLERK_UPDATE_GITHUB_OWNER = "geoffkats"
+$env:CLERK_UPDATE_GITHUB_REPO = "My_employee"
+$env:CLERK_UPDATE_GITHUB_PRIVATE = "0"
+$env:CLERK_UPDATE_CHANNEL = "latest"  # options: latest, beta, alpha
+```
+
+Publish a channel build:
+
+```powershell
+cd electron
+npm run build:win:publish
+```
+
+GitHub release mapping:
+
+```text
+latest -> stable GitHub Release
+beta/alpha -> GitHub Pre-release
+```
 
 ## 🎯 User Experience
 

@@ -175,7 +175,37 @@
 
    END OF TERMS AND CONDITIONS
 
-   Copyright 2025 The CoPaw Authors
+   =========================================================================
+   CLERK — Intelligent AI Agent
+   Copyright 2026 Kato Geoffrey Muwanguzi / Synthilogic Enterprise
+   All rights reserved.
+
+   This product is a transformative derivative work built upon the
+   open-source CoPaw project (https://github.com/agentscope-ai/CoPaw),
+   originally created by the AgentScope team and licensed under the
+   Apache License, Version 2.0. The original CoPaw work is acknowledged
+   and credited in ACKNOWLEDGMENTS.md.
+
+   The transformative additions, extensions, and original contributions
+   made to create Clerk — including but not limited to: Google Workspace
+   OAuth integration, the Clerk desktop application (Electron shell),
+   custom MCP authentication architecture, professional writing skills
+   framework, Africa Payments MCP, and all branding, UI, and product
+   decisions — are the exclusive intellectual property of Kato Geoffrey
+   Muwanguzi and Synthilogic Enterprise.
+
+   IMPORTANT NOTICE:
+   You may use, modify, and distribute the portions of this software that
+   originate from the upstream CoPaw project, subject to the terms of
+   the Apache License 2.0 above. However, you may NOT redistribute,
+   rebrand, resell, or sublicense the Clerk-specific transformative
+   additions (listed above) as your own product without explicit written
+   permission from Synthilogic Enterprise. The name "Clerk", the Clerk
+   brand identity, and the Synthilogic Enterprise marks are not licensed
+   under the Apache License 2.0 and are reserved exclusively.
+
+   Contact: katogeoffreyg@gmail.com
+   GitHub:  https://github.com/geoffkats
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.

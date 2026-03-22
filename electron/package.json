@@ -8,6 +8,7 @@
     "dev": "electron . --dev",
     "build": "electron-builder",
     "build:win": "electron-builder --win",
+    "build:win:publish": "electron-builder --win --publish always",
     "build:mac": "electron-builder --mac", 
     "build:linux": "electron-builder --linux",
     "pack": "electron-builder --dir",
@@ -16,9 +17,19 @@
   "build": {
     "appId": "com.clerk.desktop",
     "productName": "Clerk V.5",
+    "artifactName": "${productName}-Setup-${version}.${ext}",
     "directories": {
       "output": "dist"
     },
+    "generateUpdatesFilesForAllChannels": true,
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "geoffkats",
+        "repo": "My_employee",
+        "releaseType": "release"
+      }
+    ],
     "files": [
       "src/**/*",
       "assets/**/*",
@@ -60,6 +71,7 @@
     "electron-builder": "^24.9.1"
   },
   "dependencies": {
+    "electron-updater": "^6.3.9",
     "electron-store": "^8.1.0",
     "node-fetch": "^3.3.0",
     "ws": "^8.16.0"

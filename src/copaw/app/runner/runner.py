@@ -251,12 +251,19 @@ class AgentRunner(Runner):
                 )
             await self.memory_manager.start()
         except Exception as e:
-            logger.exception(f"MemoryManager start failed: {e}")
+            if "reme package not installed" in str(e):
+                logger.warning(
+                    "MemoryManager disabled: optional 'reme' package is not available.",
+                )
+            else:
+                logger.exception(f"MemoryManager start failed: {e}")
 
     async def shutdown_handler(self, *args, **kwargs):
         """
         Shutdown handler.
         """
+        if self.memory_manager is None:
+            return
         try:
             await self.memory_manager.close()
         except Exception as e:

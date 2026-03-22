@@ -16,7 +16,9 @@ import ModelsPage from "../../pages/Settings/Models";
 import EnvironmentsPage from "../../pages/Settings/Environments";
 import UsagePage from "../../pages/Settings/Usage";
 import PaymentsPage from "../../pages/Settings/Payments";
+import MCPSettingsPage from "../../pages/Settings/MCP";
 import WhatsAppPage from "../../pages/WhatsApp";
+import AboutPage from "../../pages/Settings/About";
 
 const { Content } = Layout;
 
@@ -27,6 +29,7 @@ const pathToKey: Record<string, string> = {
   "/cron-jobs": "cron-jobs",
   "/skills": "skills",
   "/mcp": "mcp",
+  "/mcp-settings": "mcp-settings",
   "/workspace": "workspace",
   "/agents": "agents",
   "/models": "models",
@@ -35,6 +38,7 @@ const pathToKey: Record<string, string> = {
   "/payments": "payments",
   "/agent-config": "agent-config",
   "/whatsapp": "whatsapp",
+  "/about": "about",
 };
 
 export default function MainLayout() {
@@ -64,6 +68,7 @@ export default function MainLayout() {
               <Route path="/cron-jobs" element={<CronJobsPage />} />
               <Route path="/skills" element={<SkillsPage />} />
               <Route path="/mcp" element={<MCPPage />} />
+              <Route path="/mcp-settings" element={<MCPSettingsPage />} />
               <Route path="/workspace" element={<WorkspacePage />} />
               <Route path="/models" element={<ModelsPage />} />
               <Route path="/environments" element={<EnvironmentsPage />} />
@@ -71,6 +76,7 @@ export default function MainLayout() {
               <Route path="/payments" element={<PaymentsPage />} />
               <Route path="/agent-config" element={<AgentConfigPage />} />
                             <Route path="/whatsapp" element={<WhatsAppPage />} />
+              <Route path="/about" element={<AboutPage />} />
               <Route path="/" element={<Chat />} />
             </Routes>
           </div>

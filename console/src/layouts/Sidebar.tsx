@@ -20,6 +20,7 @@ import {
   Plug,
   Gauge,
   DollarSign,
+  Info,
 } from "lucide-react";
 import { MessageSquareMore } from "lucide-react";
 
@@ -37,9 +38,9 @@ const keyToPath: Record<string, string> = {
   environments: "/environments",
   usage: "/usage",
   payments: "/payments",
+  "mcp-settings": "/mcp-settings",
   "agent-config": "/agent-config",
-  whatsapp: "/whatsapp",
-};
+  whatsapp: "/whatsapp",  "about": "/about",};
 
 interface SidebarProps {
   selectedKey: string;
@@ -136,6 +137,11 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
       icon: <Cpu size={16} />,
       children: [
         {
+          key: "mcp-settings",
+          label: "MCP & OAuth",
+          icon: <Plug size={16} />,
+        },
+        {
           key: "models",
           label: t("nav.models"),
           icon: <Box size={16} />,
@@ -154,6 +160,11 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
           key: "payments",
           label: "Payments",
           icon: <DollarSign size={16} />,
+        },
+        {
+          key: "about",
+          label: "About",
+          icon: <Info size={16} />,
         },
       ],
     },

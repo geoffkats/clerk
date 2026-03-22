@@ -10,6 +10,16 @@ from pydantic import BaseModel, Field
 
 from ...config import load_config, save_config
 from ...config.config import MCPClientConfig
+from .mcp_auth import (
+    AuthCompleteRequest,
+    GoogleCredentialRequest,
+    MCPAuthStatus,
+    GoogleWorkspaceStatus,
+    authenticate_google,
+    complete_google_auth,
+    get_auth_status,
+    get_google_workspace_status,
+)
 
 router = APIRouter(prefix="/mcp", tags=["mcp"])
 
@@ -201,6 +211,44 @@ async def list_mcp_clients() -> List[MCPClientInfo]:
         _build_client_info(key, client)
         for key, client in config.mcp.clients.items()
     ]
+
+
+@router.get(
+    "/google-workspace-status",
+    response_model=GoogleWorkspaceStatus,
+    summary="Compatibility alias for Google Workspace auth status",
+)
+async def get_google_workspace_status_alias() -> GoogleWorkspaceStatus:
+    """Compatibility alias for stale clients using /api/mcp/* auth endpoints."""
+    return await get_google_workspace_status()
+
+
+@router.get(
+    "/auth-status",
+    response_model=MCPAuthStatus,
+    summary="Compatibility alias for Google Workspace auth status details",
+)
+async def get_auth_status_alias() -> MCPAuthStatus:
+    """Compatibility alias for stale clients using /api/mcp/* auth endpoints."""
+    return await get_auth_status()
+
+
+@router.post(
+    "/authenticate-google",
+    summary="Compatibility alias to start Google auth flow",
+)
+async def authenticate_google_alias(request: GoogleCredentialRequest) -> dict:
+    """Compatibility alias for stale clients using /api/mcp/* auth endpoints."""
+    return await authenticate_google(request)
+
+
+@router.post(
+    "/complete-google-auth",
+    summary="Compatibility alias to complete Google auth flow",
+)
+async def complete_google_auth_alias(request: AuthCompleteRequest) -> dict:
+    """Compatibility alias for stale clients using /api/mcp/* auth endpoints."""
+    return await complete_google_auth(request)
 
 
 @router.get(

@@ -35,6 +35,23 @@ warn()  { printf "${YELLOW}[copaw]${RESET} %s\n" "$*"; }
 error() { printf "${RED}[copaw]${RESET} %s\n" "$*" >&2; }
 die()   { error "$@"; exit 1; }
 
+detect_local_source_dir() {
+    local candidate
+
+    if [ "$FROM_SOURCE" = true ] || [ -n "$SOURCE_DIR" ] || [ -n "$VERSION" ]; then
+        return
+    fi
+
+    for candidate in "$PWD" "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd || true)"; do
+        if [ -n "$candidate" ] && [ -f "$candidate/pyproject.toml" ] && [ -d "$candidate/src/copaw" ]; then
+            FROM_SOURCE=true
+            SOURCE_DIR="$candidate"
+            info "Detected local CoPaw repository at $SOURCE_DIR"
+            return
+        fi
+    done
+}
+
 # ── Parse args ────────────────────────────────────────────────────────────────
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -72,6 +89,8 @@ EOF
             die "Unknown option: $1 (try --help)" ;;
     esac
 done
+
+detect_local_source_dir
 
 # ── OS check ──────────────────────────────────────────────────────────────────
 OS="$(uname -s)"
@@ -138,6 +157,7 @@ fi
 ## Sets _CONSOLE_COPIED=1 if we populated the directory (so we can clean up).
 _CONSOLE_COPIED=0
 _CONSOLE_AVAILABLE=0
+_BUNDLED_MCP_COUNT=0
 prepare_console() {
     local repo_dir="$1"
     local console_src="$repo_dir/console/dist"
@@ -194,12 +214,40 @@ cleanup_console() {
     fi
 }
 
+install_bundled_mcps() {
+    local repo_dir="$1"
+    local -a mcp_dirs=()
+    local mcp_dir=""
+
+    if [ -f "$repo_dir/google-workspace-mcp-server/pyproject.toml" ]; then
+        mcp_dirs+=("$repo_dir/google-workspace-mcp-server")
+    fi
+
+    if [ -d "$repo_dir/mcp_servers" ]; then
+        while IFS= read -r -d '' mcp_dir; do
+            mcp_dirs+=("$(dirname "$mcp_dir")")
+        done < <(find "$repo_dir/mcp_servers" -mindepth 2 -maxdepth 2 -name pyproject.toml -print0)
+    fi
+
+    if [ ${#mcp_dirs[@]} -eq 0 ]; then
+        return
+    fi
+
+    info "Installing bundled MCP packages..."
+    for mcp_dir in "${mcp_dirs[@]}"; do
+        info "Installing bundled MCP: $(basename "$mcp_dir")"
+        uv pip install "$mcp_dir" --python "$COPAW_VENV/bin/python" --prerelease=allow
+        _BUNDLED_MCP_COUNT=$((_BUNDLED_MCP_COUNT + 1))
+    done
+}
+
 if [ "$FROM_SOURCE" = true ]; then
     if [ -n "$SOURCE_DIR" ]; then
         info "Installing CoPaw from local source: $SOURCE_DIR"
         prepare_console "$SOURCE_DIR"
         info "Installing package from source..."
         uv pip install "${SOURCE_DIR}${EXTRAS_SUFFIX}" --python "$COPAW_VENV/bin/python" --prerelease=allow
+        install_bundled_mcps "$SOURCE_DIR"
         cleanup_console "$SOURCE_DIR"
     else
         info "Installing CoPaw from source (GitHub)..."
@@ -209,6 +257,7 @@ if [ "$FROM_SOURCE" = true ]; then
         prepare_console "$CLONE_DIR"
         info "Installing package from source..."
         uv pip install "${CLONE_DIR}${EXTRAS_SUFFIX}" --python "$COPAW_VENV/bin/python" --prerelease=allow
+        install_bundled_mcps "$CLONE_DIR"
         # CLONE_DIR is cleaned up by trap; no need for cleanup_console
     fi
 else
@@ -257,6 +306,26 @@ WRAPPER
 chmod +x "$COPAW_BIN/copaw"
 info "Wrapper created at $COPAW_BIN/copaw"
 
+cat > "$COPAW_BIN/clerk" << 'WRAPPER'
+#!/usr/bin/env bash
+# Clerk CLI wrapper — delegates to the uv-managed environment.
+set -euo pipefail
+
+COPAW_HOME="${COPAW_HOME:-$HOME/.copaw}"
+REAL_BIN="$COPAW_HOME/venv/bin/clerk"
+
+if [ ! -x "$REAL_BIN" ]; then
+    echo "Error: Clerk environment not found at $COPAW_HOME/venv" >&2
+    echo "Please reinstall: curl -fsSL <install-url> | bash" >&2
+    exit 1
+fi
+
+exec "$REAL_BIN" "$@"
+WRAPPER
+
+chmod +x "$COPAW_BIN/clerk"
+info "Wrapper created at $COPAW_BIN/clerk"
+
 # ── Step 5: Update PATH in shell profile ─────────────────────────────────────
 PATH_ENTRY="export PATH=\"\$HOME/.copaw/bin:\$PATH\""
 
@@ -296,6 +365,9 @@ echo ""
 # Install summary
 printf "  Install location:  ${BOLD}%s${RESET}\n" "$COPAW_HOME"
 printf "  Python:            ${BOLD}%s${RESET}\n" "$("$COPAW_VENV/bin/python" --version 2>&1)"
+if [ "$_BUNDLED_MCP_COUNT" -gt 0 ]; then
+    printf "  Bundled MCPs:      ${GREEN}%s installed${RESET}\n" "$_BUNDLED_MCP_COUNT"
+fi
 if [ "$_CONSOLE_AVAILABLE" = 1 ]; then
     printf "  Console (web UI):  ${GREEN}available${RESET}\n"
 else
@@ -315,6 +387,7 @@ echo "Then run:"
 echo ""
 printf "  ${BOLD}copaw init${RESET}       # first-time setup\n"
 printf "  ${BOLD}copaw app${RESET}        # start CoPaw\n"
+printf "  ${BOLD}clerk app${RESET}        # alias of copaw app\n"
 echo ""
 printf "To upgrade later, re-run this installer.\n"
 printf "To uninstall, run: ${BOLD}copaw uninstall${RESET}\n"
