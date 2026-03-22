@@ -1,7 +1,9 @@
 import { createGlobalStyle } from "antd-style";
 import { ConfigProvider, bailianTheme } from "@agentscope-ai/design";
+import { theme as antdTheme } from "antd";
 import { BrowserRouter } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
+import { ThemeProvider, useTheme } from "./styles/ThemeContext";
 import "./styles/layout.css";
 import "./styles/form-override.css";
 
@@ -12,13 +14,30 @@ const GlobalStyle = createGlobalStyle`
 }
 `;
 
+function ThemedApp() {
+  const { mode } = useTheme();
+  const algorithm =
+    mode === "dark" ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm;
+
+  return (
+    <ConfigProvider
+      {...bailianTheme}
+      prefix="copaw"
+      prefixCls="copaw"
+      theme={{ ...bailianTheme.theme, algorithm }}
+    >
+      <MainLayout />
+    </ConfigProvider>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
       <GlobalStyle />
-      <ConfigProvider {...bailianTheme} prefix="copaw" prefixCls="copaw">
-        <MainLayout />
-      </ConfigProvider>
+      <ThemeProvider>
+        <ThemedApp />
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

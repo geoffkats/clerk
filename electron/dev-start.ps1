@@ -40,6 +40,17 @@ if (-not (Test-Path (Join-Path $consoleDir "node_modules"))) {
 }
 
 Write-Host "[INFO] Starting backend on :8088 ..." -ForegroundColor Cyan
+
+# Pre-compile Python source to bytecode for faster startup
+Write-Host "[INFO] Pre-compiling Python bytecode for faster startup..." -ForegroundColor Cyan
+$srcDir = Join-Path $rootDir "src"
+python -m compileall -q "$srcDir" 2>$null
+if ($LASTEXITCODE -eq 0) {
+    Write-Host "[OK] Bytecode pre-compilation complete" -ForegroundColor Green
+} else {
+    Write-Host "[WARN] Bytecode pre-compilation had warnings (non-fatal)" -ForegroundColor Yellow
+}
+
 $backendLog = Join-Path $electronDir "backend.log"
 $backendErrLog = Join-Path $electronDir "backend-errors.log"
 $backendProcess = Start-Process -FilePath "python" -ArgumentList "-m", "copaw", "app", "--bind", "local", "--port", "8088" -WorkingDirectory $rootDir -PassThru -WindowStyle Hidden -RedirectStandardOutput $backendLog -RedirectStandardError $backendErrLog

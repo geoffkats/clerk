@@ -91,6 +91,71 @@ PROVIDER_OLLAMA = ProviderDefinition(
     models=[],
 )
 
+# ---------------------------------------------------------------------------
+# First-class cloud providers (added in Clerk v1.x)
+# ---------------------------------------------------------------------------
+
+OPENAI_MODELS: List[ModelInfo] = [
+    ModelInfo(id="gpt-4o", name="GPT-4o"),
+    ModelInfo(id="gpt-4o-mini", name="GPT-4o Mini"),
+    ModelInfo(id="gpt-4-turbo", name="GPT-4 Turbo"),
+    ModelInfo(id="o1", name="o1"),
+    ModelInfo(id="o1-mini", name="o1 Mini"),
+    ModelInfo(id="o3-mini", name="o3 Mini"),
+]
+
+GEMINI_MODELS: List[ModelInfo] = [
+    ModelInfo(id="gemini-2.5-pro", name="Gemini 2.5 Pro"),
+    ModelInfo(id="gemini-2.5-flash", name="Gemini 2.5 Flash"),
+    ModelInfo(id="gemini-2.0-flash", name="Gemini 2.0 Flash"),
+    ModelInfo(id="gemini-1.5-pro", name="Gemini 1.5 Pro"),
+]
+
+ANTHROPIC_MODELS: List[ModelInfo] = [
+    ModelInfo(id="claude-opus-4-5", name="Claude Opus 4.5"),
+    ModelInfo(id="claude-sonnet-4-5", name="Claude Sonnet 4.5"),
+    ModelInfo(id="claude-haiku-3-5", name="Claude Haiku 3.5"),
+]
+
+GROQ_MODELS: List[ModelInfo] = [
+    ModelInfo(id="llama-3.3-70b-versatile", name="Llama 3.3 70B (Groq)"),
+    ModelInfo(id="llama-3.1-8b-instant", name="Llama 3.1 8B Instant (Groq)"),
+    ModelInfo(id="mixtral-8x7b-32768", name="Mixtral 8x7B (Groq)"),
+    ModelInfo(id="gemma2-9b-it", name="Gemma 2 9B IT (Groq)"),
+]
+
+PROVIDER_OPENAI = ProviderDefinition(
+    id="openai",
+    name="OpenAI",
+    default_base_url="https://api.openai.com/v1",
+    api_key_prefix="sk-",
+    models=OPENAI_MODELS,
+)
+
+PROVIDER_GEMINI = ProviderDefinition(
+    id="gemini",
+    name="Google Gemini",
+    default_base_url="https://generativelanguage.googleapis.com/v1beta/openai",
+    api_key_prefix="AIza",
+    models=GEMINI_MODELS,
+)
+
+PROVIDER_ANTHROPIC = ProviderDefinition(
+    id="anthropic",
+    name="Anthropic (Claude)",
+    default_base_url="https://api.anthropic.com/v1",
+    api_key_prefix="sk-ant-",
+    models=ANTHROPIC_MODELS,
+)
+
+PROVIDER_GROQ = ProviderDefinition(
+    id="groq",
+    name="Groq",
+    default_base_url="https://api.groq.com/openai/v1",
+    api_key_prefix="gsk_",
+    models=GROQ_MODELS,
+)
+
 _BUILTIN_IDS: frozenset[str] = frozenset(
     [
         "modelscope",
@@ -99,6 +164,10 @@ _BUILTIN_IDS: frozenset[str] = frozenset(
         "ollama",
         "llamacpp",
         "mlx",
+        "openai",
+        "gemini",
+        "anthropic",
+        "groq",
     ],
 )
 
@@ -109,6 +178,10 @@ PROVIDERS: dict[str, ProviderDefinition] = {
     PROVIDER_OLLAMA.id: PROVIDER_OLLAMA,
     PROVIDER_LLAMACPP.id: PROVIDER_LLAMACPP,
     PROVIDER_MLX.id: PROVIDER_MLX,
+    PROVIDER_OPENAI.id: PROVIDER_OPENAI,
+    PROVIDER_GEMINI.id: PROVIDER_GEMINI,
+    PROVIDER_ANTHROPIC.id: PROVIDER_ANTHROPIC,
+    PROVIDER_GROQ.id: PROVIDER_GROQ,
 }
 
 _VALID_ID_RE = re.compile(r"^[a-z][a-z0-9_-]{0,63}$")

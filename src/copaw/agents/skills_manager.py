@@ -9,6 +9,7 @@ from pydantic import BaseModel
 import frontmatter
 
 from ..constant import ACTIVE_SKILLS_DIR, CUSTOMIZED_SKILLS_DIR
+from .skill_security_scanner import warn_if_unsafe
 
 logger = logging.getLogger(__name__)
 
@@ -189,6 +190,8 @@ def sync_skills_to_working_dir(
 
         # Copy skill directory
         try:
+            # Security scan before installing
+            warn_if_unsafe(skill_dir)
             if target_dir.exists():
                 shutil.rmtree(target_dir)
             shutil.copytree(skill_dir, target_dir)

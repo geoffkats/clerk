@@ -1151,3 +1151,369 @@ def install_skill_from_hub(
         enabled=enabled,
         source_url=source_url,
     )
+
+
+# ---------------------------------------------------------------------------
+# Zip archive import (Clerk extension)
+# ---------------------------------------------------------------------------
+
+def install_skill_from_zip(
+    zip_path: str,
+    *,
+    enable: bool = True,
+    overwrite: bool = False,
+) -> HubInstallResult:
+    """Install a skill from a local .zip archive.
+
+    The zip must contain a SKILL.md at its root or inside a single top-level
+    directory.  All ``references/`` and ``scripts/`` subdirectories are
+    preserved.
+
+    Args:
+        zip_path: Absolute or relative path to the .zip file.
+        enable: Activate skill after install.
+        overwrite: Replace an existing skill with the same name.
+
+    Returns:
+        HubInstallResult
+    """
+    import zipfile  # pylint: disable=import-outside-toplevel
+    from pathlib import Path  # already imported at module level, fine
+
+    zp = Path(zip_path)
+    if not zp.exists():
+        raise FileNotFoundError(f"Zip file not found: {zip_path}")
+    if not zp.suffix.lower() == ".zip":
+        raise ValueError(f"Not a .zip file: {zip_path}")
+
+    if not zipfile.is_zipfile(str(zp)):
+        raise ValueError(f"File is not a valid zip archive: {zip_path}")
+
+    files: dict[str, str] = {}
+    with zipfile.ZipFile(str(zp), "r") as zf:
+        # Detect common strip prefix (e.g. "skill-name/")
+        names = [n for n in zf.namelist() if not n.endswith("/")]
+        prefix = _zip_strip_prefix(names)
+        for name in names:
+            rel = name[len(prefix):] if prefix else name
+            if not rel:
+                continue
+            parts = _safe_path_parts(rel)
+            if not parts:
+                continue
+            with zf.open(name) as fh:
+                try:
+                    files[rel] = fh.read().decode("utf-8")
+                except UnicodeDecodeError:
+                    # Skip binary files (images etc.) — not needed for skill logic
+                    logger.debug("Skipping binary file in zip: %s", name)
+                    continue
+
+    if "SKILL.md" not in files:
+        raise ValueError(
+            "Zip archive does not contain a SKILL.md file. "
+            "Ensure the zip root (or single top-level folder) holds SKILL.md."
+        )
+
+    # Build a bundle dict and reuse existing normalizer
+    bundle = {"files": files}
+    name, content, references, scripts, extra_files = _normalize_bundle(bundle)
+    if not name:
+        name = _safe_fallback_name(zp.stem)
+
+    created = SkillService.create_skill(
+        name=name,
+        content=content,
+        overwrite=overwrite,
+        references=references,
+        scripts=scripts,
+        extra_files=extra_files,
+    )
+    if not created:
+        raise RuntimeError(
+            f"Failed to create skill '{name}'. "
+            "Try overwrite=True if it already exists."
+        )
+
+    enabled = False
+    if enable:
+        enabled = SkillService.enable_skill(name, force=True)
+
+    return HubInstallResult(name=name, enabled=enabled, source_url=str(zp))
+
+
+def _zip_strip_prefix(names: list[str]) -> str:
+    """Return common leading directory prefix to strip, or empty string."""
+    if not names:
+        return ""
+    # All entries start with the same first path component and SKILL.md exists
+    # somewhere under it.
+    first_parts = [n.split("/")[0] for n in names if "/" in n]
+    if not first_parts:
+        return ""
+    common = first_parts[0]
+    if all(p == common for p in first_parts):
+        skill_md_path = f"{common}/SKILL.md"
+        if skill_md_path in names:
+            return f"{common}/"
+    return ""
+
+
+# ---------------------------------------------------------------------------
+# LobeHub skill import (Clerk extension)
+# ---------------------------------------------------------------------------
+
+_LOBEHUB_SKILLS_API = "https://lobehub.com/api/plugins"
+
+
+def install_skill_from_lobehub(
+    plugin_identifier: str,
+    *,
+    enable: bool = True,
+    overwrite: bool = False,
+) -> HubInstallResult:
+    """Import and adapt a LobeHub plugin as a Clerk skill.
+
+    LobeHub plugins are tool-calling plugins with a manifest + OpenAPI spec.
+    This function downloads the manifest and creates a minimal SKILL.md that
+    describes the plugin's tools so the agent can use them.
+
+    Args:
+        plugin_identifier: LobeHub plugin identifier (slug) or full manifest URL.
+        enable: Activate after install.
+        overwrite: Replace existing skill with same name.
+
+    Returns:
+        HubInstallResult
+    """
+    # Accept either a slug "my-plugin" or a manifest URL
+    if _is_http_url(plugin_identifier):
+        manifest_url = plugin_identifier
+    else:
+        # Build canonical manifest URL
+        manifest_url = f"https://chat-plugins.lobehub.com/{plugin_identifier}/manifest.json"
+
+    try:
+        manifest_data = _http_json_get(manifest_url)
+    except Exception as exc:
+        raise RuntimeError(
+            f"Failed to fetch LobeHub plugin manifest from {manifest_url}: {exc}"
+        ) from exc
+
+    if not isinstance(manifest_data, dict):
+        raise ValueError("LobeHub manifest is not a JSON object")
+
+    plugin_name: str = manifest_data.get("name_for_model") or manifest_data.get("identifier") or ""
+    display_name: str = manifest_data.get("name_for_human") or plugin_name
+    description: str = manifest_data.get("description_for_human") or manifest_data.get("description_for_model") or ""
+
+    if not plugin_name:
+        raise ValueError("LobeHub manifest missing name_for_model/identifier")
+
+    # Build a SKILL.md that wraps the plugin as an HTTP tool skill
+    api_url: str = manifest_data.get("api", {}).get("url") or ""
+    tools_list = _lobehub_tools_summary(manifest_data)
+
+    skill_md = f"""---
+name: {_safe_fallback_name(plugin_name)}
+description: >
+  {description.strip() or display_name}
+  Imported from LobeHub plugin: {plugin_name}
+license: See LobeHub plugin terms
+---
+
+# {display_name}
+
+{description}
+
+## Source
+
+LobeHub Plugin: `{plugin_name}`
+Manifest: {manifest_url}
+{f'API endpoint: {api_url}' if api_url else ''}
+
+## Available Tools
+
+{tools_list}
+
+## Usage
+
+This skill exposes the LobeHub plugin tools via HTTP. To call a tool, use
+`execute_python_code` with an HTTP request to the plugin API endpoint above,
+or use the MCP integration if the plugin supports it.
+"""
+
+    name = _safe_fallback_name(plugin_name)
+    created = SkillService.create_skill(
+        name=name,
+        content=skill_md,
+        overwrite=overwrite,
+        references={},
+        scripts={},
+    )
+    if not created:
+        raise RuntimeError(
+            f"Failed to create skill '{name}'. Use overwrite=True to replace."
+        )
+
+    enabled = False
+    if enable:
+        enabled = SkillService.enable_skill(name, force=True)
+
+    return HubInstallResult(name=name, enabled=enabled, source_url=manifest_url)
+
+
+def _lobehub_tools_summary(manifest: dict) -> str:
+    """Extract a readable tools list from a LobeHub manifest."""
+    tools = []
+    apis = manifest.get("api", {})
+    # OpenAPI spec may be nested
+    openapi = apis.get("openapi") if isinstance(apis, dict) else None
+    if isinstance(openapi, dict):
+        paths = openapi.get("paths") or {}
+        for path, path_item in paths.items():
+            if not isinstance(path_item, dict):
+                continue
+            for method, op in path_item.items():
+                if method.upper() not in {"GET", "POST", "PUT", "PATCH", "DELETE"}:
+                    continue
+                if not isinstance(op, dict):
+                    continue
+                summary = op.get("summary") or op.get("operationId") or path
+                tools.append(f"- `{method.upper()} {path}` — {summary}")
+    if not tools:
+        # Fallback: use manifest functions/tools list
+        funcs = manifest.get("functions") or manifest.get("tools") or []
+        for f in funcs:
+            if isinstance(f, dict):
+                tools.append(f"- `{f.get('name', '?')}` — {f.get('description', '')}")
+    return "\n".join(tools) if tools else "_No tool listing available in manifest._"
+
+
+# ---------------------------------------------------------------------------
+# ModelScope Hub skill import (Clerk extension)
+# ---------------------------------------------------------------------------
+
+_MODELSCOPE_HUB_API = "https://modelscope.cn/api/v1"
+
+
+def install_skill_from_modelscope(
+    model_id: str,
+    *,
+    enable: bool = True,
+    overwrite: bool = False,
+) -> HubInstallResult:
+    """Import a ModelScope model card as a Clerk skill reference.
+
+    Creates a SKILL.md that documents the model, its API usage, and links
+    back to the ModelScope model page.
+
+    Args:
+        model_id: ModelScope model identifier, e.g. "Qwen/Qwen3-235B-A22B".
+        enable: Activate skill after install.
+        overwrite: Replace existing skill with same name.
+
+    Returns:
+        HubInstallResult
+    """
+    # Normalize: strip leading/trailing slashes
+    model_id = model_id.strip("/")
+    if not model_id or "/" not in model_id:
+        raise ValueError(
+            "model_id must be in 'owner/model-name' format, "
+            f"e.g. 'Qwen/Qwen3-235B-A22B'. Got: {model_id!r}"
+        )
+
+    api_url = f"{_MODELSCOPE_HUB_API}/models/{model_id}"
+    try:
+        meta = _http_json_get(api_url)
+    except Exception as exc:
+        raise RuntimeError(
+            f"Failed to fetch ModelScope model metadata for '{model_id}': {exc}"
+        ) from exc
+
+    if isinstance(meta, dict) and "Data" in meta:
+        meta = meta["Data"]
+
+    model_name: str = ""
+    description: str = ""
+    if isinstance(meta, dict):
+        model_name = (
+            meta.get("Name")
+            or meta.get("model_id")
+            or meta.get("name")
+            or model_id.split("/")[-1]
+        )
+        description = (
+            meta.get("Description")
+            or meta.get("description")
+            or ""
+        )
+
+    if not model_name:
+        model_name = model_id.split("/")[-1]
+
+    model_page_url = f"https://modelscope.cn/models/{model_id}"
+    skill_name = _safe_fallback_name(model_name)
+
+    skill_md = f"""---
+name: {skill_name}
+description: >
+  Use the ModelScope model {model_name} ({model_id}).
+  {description.strip()[:200] if description else ''}
+license: See ModelScope model license
+---
+
+# {model_name}
+
+Model: `{model_id}`
+Source: {model_page_url}
+
+## Description
+
+{description or '_No description available._'}
+
+## Usage via DashScope-Compatible API
+
+```python
+import os, httpx
+
+response = httpx.post(
+    "https://api-inference.modelscope.cn/v1/chat/completions",
+    headers={{
+        "Authorization": f"Bearer {{os.environ['MODELSCOPE_API_KEY']}}",
+        "Content-Type": "application/json",
+    }},
+    json={{
+        "model": "{model_id}",
+        "messages": [{{"role": "user", "content": "Hello"}}],
+    }},
+    timeout=60,
+)
+print(response.json()["choices"][0]["message"]["content"])
+```
+
+## Model Settings
+
+Configure this model in **Settings > Models** by selecting the ModelScope
+provider and entering `{model_id}` as the model name.
+"""
+
+    created = SkillService.create_skill(
+        name=skill_name,
+        content=skill_md,
+        overwrite=overwrite,
+        references={},
+        scripts={},
+    )
+    if not created:
+        raise RuntimeError(
+            f"Failed to create skill '{skill_name}'. Use overwrite=True to replace."
+        )
+
+    enabled = False
+    if enable:
+        enabled = SkillService.enable_skill(skill_name, force=True)
+
+    return HubInstallResult(name=skill_name, enabled=enabled, source_url=model_page_url)
+

@@ -18,6 +18,7 @@ from .usage import router as usage_router
 from .droidclaw import router as droidclaw_router
 from .whatsapp_bridge import router as whatsapp_bridge_router
 from .payments import router as payments_router
+from .file_upload import router as file_upload_router
 
 
 router = APIRouter()
@@ -39,5 +40,6 @@ router.include_router(envs_router)
 router.include_router(console_router)
 router.include_router(usage_router)
 router.include_router(payments_router)
+router.include_router(file_upload_router)
 
 __all__ = ["router"]

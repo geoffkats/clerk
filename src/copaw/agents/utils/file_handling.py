@@ -7,6 +7,7 @@ This module provides utilities for:
 - Managing download directories
 """
 import os
+import shutil
 import mimetypes
 import base64
 import hashlib
@@ -219,7 +220,8 @@ async def download_file_from_url(
                 real_suffix = _guess_suffix_from_file_content(local_file_path)
             if real_suffix:
                 new_path = local_file_path.with_suffix(real_suffix)
-                local_file_path.rename(new_path)
+                # Use shutil.move to support cross-device/cross-disk moves on Windows
+                shutil.move(str(local_file_path), str(new_path))
                 local_file_path = new_path
                 logger.debug(
                     "Replaced .file with %s for %s",

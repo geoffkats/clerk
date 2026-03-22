@@ -30,6 +30,7 @@ from .crons.repo.json_repo import JsonJobRepository
 from .crons.manager import CronManager
 from .runner.manager import ChatManager
 from .routers import router as api_router
+from .auth_middleware import BearerTokenMiddleware  # optional web auth
 from ..envs import load_envs_into_environ
 
 # Apply log level on load so reload child process gets same level as CLI.
@@ -85,7 +86,7 @@ async def lifespan(app: FastAPI):  # pylint: disable=too-many-statements
         repo=repo,
         runner=runner,
         channel_manager=channel_manager,
-        timezone="UTC",
+        timezone=os.environ.get("CLERK_CRON_TIMEZONE", "UTC"),
     )
     await cron_manager.start()
 
@@ -166,6 +167,10 @@ if CORS_ORIGINS:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+# Optional bearer-token auth (CLERK_API_TOKEN env var).
+# Google OAuth routes (/api/mcp-auth/*) are always excluded from checking.
+app.add_middleware(BearerTokenMiddleware)
 
 
 # Console static dir: env, or copaw package data (console), or cwd.

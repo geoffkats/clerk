@@ -10,6 +10,9 @@ from ...agents.skills_manager import (
 from ...agents.skills_hub import (
     search_hub_skills,
     install_skill_from_hub,
+    install_skill_from_zip,
+    install_skill_from_lobehub,
+    install_skill_from_modelscope,
 )
 
 
@@ -50,6 +53,24 @@ class HubInstallRequest(BaseModel):
         default=False,
         description="Overwrite existing customized skill",
     )
+
+
+class ZipImportRequest(BaseModel):
+    zip_path: str = Field(..., description="Absolute or WORKING_DIR-relative path to .zip skill archive")
+    enable: bool = Field(default=True, description="Enable skill after install")
+    overwrite: bool = Field(default=False, description="Overwrite if already exists")
+
+
+class LobeHubImportRequest(BaseModel):
+    plugin_identifier: str = Field(..., description="LobeHub plugin slug or full manifest URL")
+    enable: bool = Field(default=True)
+    overwrite: bool = Field(default=False)
+
+
+class ModelScopeImportRequest(BaseModel):
+    model_id: str = Field(..., description="ModelScope model ID, e.g. 'Qwen/Qwen3-235B-A22B'")
+    enable: bool = Field(default=True)
+    overwrite: bool = Field(default=False)
 
 
 router = APIRouter(prefix="/skills", tags=["skills"])
@@ -140,6 +161,54 @@ async def install_from_hub(request: HubInstallRequest):
     }
 
 
+@router.post("/import/zip")
+async def import_from_zip(request: ZipImportRequest):
+    """Install a skill from a local .zip archive."""
+    try:
+        result = install_skill_from_zip(
+            zip_path=request.zip_path,
+            enable=request.enable,
+            overwrite=request.overwrite,
+        )
+    except (FileNotFoundError, ValueError) as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+    except RuntimeError as e:
+        raise HTTPException(status_code=502, detail=str(e)) from e
+    return {"installed": True, "name": result.name, "enabled": result.enabled, "source_url": result.source_url}
+
+
+@router.post("/import/lobehub")
+async def import_from_lobehub(request: LobeHubImportRequest):
+    """Import a LobeHub plugin as a Clerk skill."""
+    try:
+        result = install_skill_from_lobehub(
+            plugin_identifier=request.plugin_identifier,
+            enable=request.enable,
+            overwrite=request.overwrite,
+        )
+    except (ValueError, FileNotFoundError) as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+    except RuntimeError as e:
+        raise HTTPException(status_code=502, detail=str(e)) from e
+    return {"installed": True, "name": result.name, "enabled": result.enabled, "source_url": result.source_url}
+
+
+@router.post("/import/modelscope")
+async def import_from_modelscope(request: ModelScopeImportRequest):
+    """Import a ModelScope model as a Clerk skill reference."""
+    try:
+        result = install_skill_from_modelscope(
+            model_id=request.model_id,
+            enable=request.enable,
+            overwrite=request.overwrite,
+        )
+    except (ValueError, FileNotFoundError) as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+    except RuntimeError as e:
+        raise HTTPException(status_code=502, detail=str(e)) from e
+    return {"installed": True, "name": result.name, "enabled": result.enabled, "source_url": result.source_url}
+
+
 @router.post("/batch-disable")
 async def batch_disable_skills(skill_name: list[str]) -> None:
     for skill in skill_name:
@@ -150,6 +219,7 @@ async def batch_disable_skills(skill_name: list[str]) -> None:
 async def batch_enable_skills(skill_name: list[str]) -> None:
     for skill in skill_name:
         SkillService.enable_skill(skill)
+
 
 
 @router.post("")

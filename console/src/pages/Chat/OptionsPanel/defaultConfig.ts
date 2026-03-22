@@ -9,7 +9,7 @@ const defaultConfig = {
     },
   },
   sender: {
-    attachments: false,
+    attachments: true,
     maxLength: 10000,
     disclaimer: "Your AI employee for getting work done",
   },

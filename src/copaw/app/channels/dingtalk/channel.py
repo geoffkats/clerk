@@ -15,6 +15,7 @@ single reply_text.
 from __future__ import annotations
 
 import asyncio
+import shutil
 import base64
 import hashlib
 import json
@@ -1644,7 +1645,7 @@ class DingTalkChannel(BaseChannel):
                 real_suffix = guess_suffix_from_file_content(path)
                 if real_suffix:
                     new_path = path.with_suffix(real_suffix)
-                    path.rename(new_path)
+                    shutil.move(str(path), str(new_path))
                     path = new_path
                     logger.debug(
                         "dingtalk replaced suffix with %s for %s",

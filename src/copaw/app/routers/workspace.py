@@ -186,3 +186,53 @@ async def upload_workspace(  # pylint: disable=too-many-branches
     finally:
         if tmp_dir and tmp_dir.is_dir():
             shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+# ---------------------------------------------------------------------------
+# Zero-downtime agent reload
+# ---------------------------------------------------------------------------
+
+@router.post(
+    "/reload",
+    summary="Hot-reload agent config and skills without restarting the server",
+    tags=["workspace"],
+)
+async def reload_agent():
+    """Trigger a zero-downtime agent reload.
+
+    Actions performed (all non-destructive):
+    1. Sync builtin + customized skills into active_skills (new/updated only).
+    2. Invalidate the in-process config cache so the next query reads fresh config.json.
+    3. Return a summary of what changed.
+
+    In-progress agent sessions are NOT interrupted — they finish with their
+    existing config.  The next new session picks up the refreshed state.
+    """
+    from ...agents.skills_manager import sync_skills_to_working_dir  # pylint: disable=import-outside-toplevel
+    from ...config import load_config  # pylint: disable=import-outside-toplevel
+
+    results: dict = {}
+
+    # 1. Skills sync
+    try:
+        synced, skipped = sync_skills_to_working_dir()
+        results["skills"] = {"synced": synced, "skipped": skipped}
+    except Exception as exc:
+        results["skills"] = {"error": str(exc)}
+
+    # 2. Config reload probe (load_config is not cached — calling it is enough to verify it parses)
+    try:
+        cfg = load_config()
+        results["config"] = {
+            "ok": True,
+            "max_iters": cfg.agents.running.max_iters,
+            "max_input_length": cfg.agents.running.max_input_length,
+        }
+    except Exception as exc:
+        results["config"] = {"ok": False, "error": str(exc)}
+
+    results["message"] = (
+        "Reload complete. New agent sessions will use the refreshed config and skills. "
+        "In-progress sessions are unaffected."
+    )
+    return results

@@ -275,11 +275,28 @@ def _create_remote_model_instance(
         base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 
     # Instantiate model
+    # For Ollama/LM Studio: pass num_ctx via extra_body to override the default
+    # 2048-token context window, which causes truncation on long conversations.
+    is_ollama_or_local_server = (
+        llm_cfg is not None
+        and llm_cfg.base_url
+        and any(
+            host in llm_cfg.base_url
+            for host in ("localhost:11434", "127.0.0.1:11434", "ollama", "lmstudio")
+        )
+    )
+    generate_kwargs: dict = {}
+    if is_ollama_or_local_server:
+        # num_ctx configurable via OLLAMA_NUM_CTX env (default 32768)
+        num_ctx = int(os.getenv("OLLAMA_NUM_CTX", "32768"))
+        generate_kwargs = {"extra_body": {"options": {"num_ctx": num_ctx}}}
+
     model = chat_model_class(
         model_name,
         api_key=api_key,
         stream=True,
         client_kwargs={"base_url": base_url},
+        generate_kwargs=generate_kwargs if generate_kwargs else None,
     )
 
     return model

@@ -13,6 +13,7 @@ deduplication.
 from __future__ import annotations
 
 import base64
+import shutil
 import asyncio
 import json
 import logging
@@ -792,7 +793,7 @@ class FeishuChannel(BaseChannel):
                 ext = mimetypes.guess_extension(content_type)
                 if ext:
                     new_path = path.with_suffix(ext)
-                    path.rename(new_path)
+                    shutil.move(str(path), str(new_path))
                     path = new_path
             return str(path)
         except Exception:

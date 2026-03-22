@@ -119,7 +119,7 @@ class ApprovalGate:
     
     def get_request(self, request_id: str) -> Optional[PaymentApprovalRequest]:
         """Retrieve an approval request."""
-        with open(self.db_path, "r") as f:
+        with open(self.db_path, "r", encoding="utf-8") as f:
             for line in f:
                 entry = json.loads(line)
                 if entry.get("type") == "approval_requested":
@@ -131,7 +131,7 @@ class ApprovalGate:
     def get_pending_requests(self) -> List[PaymentApprovalRequest]:
         """Get all pending approval requests."""
         pending = []
-        with open(self.db_path, "r") as f:
+        with open(self.db_path, "r", encoding="utf-8") as f:
             for line in f:
                 entry = json.loads(line)
                 if entry.get("type") == "approval_requested":
@@ -149,7 +149,7 @@ class ApprovalGate:
         cutoff = datetime.now() - timedelta(days=days)
         trail = []
         
-        with open(self.db_path, "r") as f:
+        with open(self.db_path, "r", encoding="utf-8") as f:
             for line in f:
                 entry = json.loads(line)
                 try:
@@ -170,7 +170,7 @@ class ApprovalGate:
         kept_lines = []
         removed_count = 0
         
-        with open(self.db_path, "r") as f:
+        with open(self.db_path, "r", encoding="utf-8") as f:
             for line in f:
                 try:
                     entry = json.loads(line)
@@ -182,14 +182,14 @@ class ApprovalGate:
                 except (ValueError, KeyError):
                     kept_lines.append(line)
         
-        with open(self.db_path, "w") as f:
+        with open(self.db_path, "w", encoding="utf-8") as f:
             f.writelines(kept_lines)
         
         return removed_count
     
     def _append_log(self, entry: Dict) -> None:
         """Append entry to JSONL log."""
-        with open(self.db_path, "a") as f:
+        with open(self.db_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(entry) + "\n")
     
     def _notify_approvers(self, request: PaymentApprovalRequest) -> None:

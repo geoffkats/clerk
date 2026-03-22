@@ -13,6 +13,7 @@ import defaultConfig, { DefaultConfig } from "./OptionsPanel/defaultConfig";
 import Weather from "./Weather";
 import { getApiUrl, getApiToken } from "../../api/config";
 import { providerApi } from "../../api/modules/provider";
+import { withSseReconnect } from "../../utils/sseReconnect";
 import "./index.module.less";
 
 interface CustomWindow extends Window {
@@ -107,11 +108,13 @@ export default function ChatPage() {
       }
 
       const url = optionsConfig?.api?.baseURL || getApiUrl("/agent/process");
-      return fetch(url, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(requestBody),
-      });
+      return withSseReconnect(() =>
+        fetch(url, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(requestBody),
+        })
+      );
     };
 
     return {

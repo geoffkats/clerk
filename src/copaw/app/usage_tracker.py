@@ -21,7 +21,38 @@ def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _estimate_tokens(text: str) -> int:
+def _estimate_tokens(text: str, model: str = "") -> int:
+    """Estimate token count for text, optionally model-aware.
+
+    Uses tiktoken for OpenAI/GPT-family models when available.
+    Falls back to the 4-chars/token heuristic for all other models.
+
+    Args:
+        text: Text content to count tokens for.
+        model: Optional model name used to select the right tokenizer.
+
+    Returns:
+        Estimated token count (always >= 0).
+    """
+    if not text:
+        return 0
+
+    # Try tiktoken for OpenAI-compatible models
+    if model:
+        model_lower = model.lower()
+        is_openai_family = any(
+            k in model_lower
+            for k in ("gpt-", "o1", "o3", "o4", "chatgpt", "text-davinci",
+                       "text-embedding", "whisper", "dall-e")
+        )
+        if is_openai_family:
+            try:
+                import tiktoken  # pylint: disable=import-outside-toplevel
+                enc = tiktoken.encoding_for_model(model)
+                return len(enc.encode(text, disallowed_special=()))
+            except Exception:
+                pass  # tiktoken not installed or model not found — fall through
+
     # Fast heuristic: roughly 4 chars/token for mixed natural language/code.
     return max(0, len(text) // 4)
 
@@ -45,8 +76,8 @@ class UsageTracker:
         output_text: str,
     ) -> None:
         ts = _utc_now().isoformat()
-        input_tokens = _estimate_tokens(input_text)
-        output_tokens = _estimate_tokens(output_text)
+        input_tokens = _estimate_tokens(input_text, model=model)
+        output_tokens = _estimate_tokens(output_text, model=model)
         rec = {
             "timestamp": ts,
             "session_id": session_id,
